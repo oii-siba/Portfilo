@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sibsankar Maity — Developer &amp; Designer</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Sibsankar Maity — a passionate developer and designer crafting modern, user-friendly web experiences."
+    />
+    <meta
+      name="keywords"
+      content="Sibsankar Maity, Web Developer, Frontend Developer, UI/UX Designer, React, Next.js, Portfolio"
+    />
+    <meta name="author" content="Sibsankar Maity" />
+    <meta property="og:title" content="Sibsankar Maity — Developer &amp; Designer" />
+    <meta
+      property="og:description"
+      content="A Passionate Developer &amp; Designer who loves to build cool stuff."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F1F1EF" />
+    <link
+      rel="icon"
+      type="image/jpeg"
+      href="/images/hero-portrait.jpg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
