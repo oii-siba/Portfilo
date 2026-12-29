@@ -443,11 +443,12 @@ h3,
   justify-content: center;
   width: 38px;
   height: 38px;
-  background-color: var(--card-bg);
-  border: var(--border-width) solid var(--border);
+  background: transparent;
+  border: none;
   border-radius: 10px;
   cursor: pointer;
   color: var(--text-primary);
+  touch-action: manipulation;
 }
 
 .mobile-drawer {
