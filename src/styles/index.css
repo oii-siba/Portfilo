@@ -5755,36 +5755,26 @@ h3,
 }
 
 @media (max-width: 768px) {
-  .vintage-botanical-footer {
-    background-color: #ffffff;
-  }
-
-  [data-theme='dark'] .vintage-botanical-footer {
-    background-color: #071222;
-  }
-
   .botanical-theme-bg {
-    object-fit: contain;
+    object-fit: cover;
     object-position: center bottom;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 46%, #000 56%, #000 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, transparent 46%, #000 56%, #000 100%);
   }
 
   .botanical-center-veil {
     background: radial-gradient(
-      ellipse 46% 42% at 50% 54%,
-      #ffffff 42%,
-      rgba(255, 255, 255, 0.72) 66%,
-      rgba(255, 255, 255, 0) 92%
+      ellipse 84% 74% at 50% 48%,
+      #FFFFFF 72%,
+      rgba(255, 255, 255, 0.94) 84%,
+      rgba(255, 255, 255, 0) 100%
     );
   }
 
   [data-theme='dark'] .botanical-center-veil {
     background: radial-gradient(
-      ellipse 46% 42% at 50% 54%,
-      #071222 42%,
-      rgba(7, 18, 34, 0.76) 66%,
-      rgba(7, 18, 34, 0) 92%
+      ellipse 78% 72% at 50% 48%,
+      #071222 68%,
+      rgba(7, 18, 34, 0.92) 82%,
+      rgba(7, 18, 34, 0) 100%
     );
   }
 }
