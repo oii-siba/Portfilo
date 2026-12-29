@@ -914,7 +914,17 @@ h3,
   display: flex;
   align-items: center;
   gap: 14px;
-  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.projects-wrapper-card .section-header-row {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.projects-wrapper-card .section-title-cluster {
+  flex: 1;
+  min-width: 0;
 }
 
 .project-card {
@@ -2188,15 +2198,14 @@ h3,
 .view-toggle-group {
   display: inline-flex;
   align-items: center;
-  padding: 3px;
-  background-color: var(--card-subtle);
-  border: var(--border-width) solid var(--border);
-  border-radius: 10px;
-  gap: 3px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  gap: 6px;
 }
 
 .view-toggle-btn {
-  width: 32px;
+  width: 30px;
   height: 30px;
   border: none;
   background: transparent;
@@ -2206,11 +2215,19 @@ h3,
   justify-content: center;
   cursor: pointer;
   color: var(--text-secondary);
+  opacity: 0.58;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.view-toggle-btn:hover {
+  opacity: 0.9;
+  color: var(--text-primary);
 }
 
 .view-toggle-btn.is-active {
-  background-color: var(--text-primary);
-  color: var(--card-bg);
+  background: transparent;
+  color: var(--text-primary);
+  opacity: 1;
 }
 
 .projects-grid.is-list-view {
