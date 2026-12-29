@@ -2197,16 +2197,20 @@ h3,
 /* 04. Projects Grid/List Toggle & Featured Badge */
 .view-toggle-group {
   display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   padding: 0;
   background: transparent;
   border: none;
-  gap: 6px;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .view-toggle-btn {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
   border: none;
   background: transparent;
   border-radius: 7px;
