@@ -5315,7 +5315,12 @@ h3,
 
   .sky-sun-orb,
   .sky-moon-orb {
-    left: 54% !important;
+    left: 62% !important;
+  }
+
+  .sky-sun-orb {
+    width: 38px;
+    height: 38px;
   }
 
   .project-detail-card {
