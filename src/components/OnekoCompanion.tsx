@@ -78,8 +78,8 @@ export default function OnekoCompanion() {
       const dy = goalY - cur.y;
       const dist = Math.hypot(dx, dy);
 
-      if (dist > 10) {
-        const speed = Math.min(390, 185 + dist * 0.5);
+      if (dist > 12) {
+        const speed = Math.min(145, 88 + dist * 0.14);
         const step = Math.min(dist, speed * dt);
         const nx = cur.x + (dx / dist) * step;
         const ny = cur.y + (dy / dist) * step;
@@ -96,7 +96,7 @@ export default function OnekoCompanion() {
         }
 
         frameAccum += dt;
-        if (frameAccum >= 0.085) {
+        if (frameAccum >= 0.13) {
           frameAccum = 0;
           setFrame((f) => (f + 1) % 4);
         }
@@ -107,7 +107,7 @@ export default function OnekoCompanion() {
           resetIdleSleep();
         }
         frameAccum += dt;
-        if (frameAccum >= 0.42) {
+        if (frameAccum >= 0.48) {
           frameAccum = 0;
           setFrame((f) => (f + 1) % 2);
         }
@@ -131,8 +131,8 @@ export default function OnekoCompanion() {
 
   const isRunning = petState === 'run';
   const isSleeping = petState === 'sleep';
-  // Subtle gallop bounce when running
-  const gallopBounceY = isRunning ? (frame === 1 || frame === 3 ? -3 : 0) : 0;
+  // Gentle natural trot bounce while running
+  const gallopBounceY = isRunning ? (frame === 1 || frame === 3 ? -1.5 : 0) : 0;
 
   return (
     <div
