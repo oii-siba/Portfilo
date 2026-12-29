@@ -53,6 +53,7 @@ export default function ProjectsSection({ onSelectProject }) {
   const [viewMode, setViewMode] = useState('grid');
   const [showAll, setShowAll] = useState(false);
   const [brokenImages, setBrokenImages] = useState({});
+  const [hoveredListId, setHoveredListId] = useState(null);
 
   const displayedProjects = showAll ? PROJECTS : PROJECTS.slice(0, 4);
 
@@ -95,21 +96,116 @@ export default function ProjectsSection({ onSelectProject }) {
           </div>
         </div>
 
-        <div className={`projects-grid ${viewMode === 'list' ? 'is-list-view' : ''}`}>
-          {displayedProjects.map((project) => (
-            <article
-              key={project.id}
-              className={`project-card is-editorial-clean ${viewMode === 'list' ? 'is-list-card' : ''}`}
-              onClick={() => onSelectProject(project)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectProject(project);
-                }
-              }}
-            >
+        <div
+          className={`projects-grid ${viewMode === 'list' ? 'is-list-view' : ''} ${
+            viewMode === 'list' && hoveredListId ? 'has-hovered-row' : ''
+          }`}
+        >
+          {displayedProjects.map((project) =>
+            viewMode === 'list' ? (
+              <article
+                key={project.id}
+                className={`project-list-row ${hoveredListId === project.id ? 'is-hovered' : ''}`}
+                onMouseEnter={() => setHoveredListId(project.id)}
+                onMouseLeave={() => setHoveredListId(null)}
+                onClick={() => onSelectProject(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectProject(project);
+                  }
+                }}
+              >
+                {hoveredListId === project.id && !brokenImages[project.id] && (
+                  <div className="project-list-hover-preview" aria-hidden="true">
+                    <img
+                      src={project.image}
+                      alt=""
+                      className="project-list-hover-img"
+                    />
+                  </div>
+                )}
+                <div className="project-list-logo-box" aria-hidden="true">
+                  {project.logo === 'compressor-svg' ? (
+                    <CompressorLogo />
+                  ) : project.logo ? (
+                    <img
+                      src={project.logo}
+                      alt=""
+                      className="project-list-logo-img"
+                    />
+                  ) : (
+                    <span
+                      className="project-dot"
+                      style={{ backgroundColor: project.dotColor }}
+                    />
+                  )}
+                </div>
+
+                <div className="project-list-main">
+                  <div className="project-title-row">
+                    <h3 className="project-title">{project.title}</h3>
+                    {project.featured && (
+                      <span className="project-inline-featured">
+                        <Star size={10} fill="currentColor" strokeWidth={2} />
+                        <span>Featured</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="project-list-desc">{project.description}</p>
+                </div>
+
+                <span className="project-list-hover-arrow" aria-hidden="true">
+                  <ArrowRight size={15} strokeWidth={2.2} />
+                </span>
+
+                <div
+                  className="project-list-right"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span className="project-date-text">{project.date}</span>
+                  <div className="project-list-icons">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-list-icon-btn"
+                        aria-label={`${project.title} live demo`}
+                        title="Open Live Demo"
+                      >
+                        <ExternalLink size={14} strokeWidth={2.1} />
+                      </a>
+                    )}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-list-icon-btn"
+                      aria-label={`${project.title} GitHub`}
+                      title="Open GitHub"
+                    >
+                      <Github size={14} strokeWidth={2.1} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ) : (
+              <article
+                key={project.id}
+                className="project-card is-editorial-clean"
+                onClick={() => onSelectProject(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectProject(project);
+                  }
+                }}
+              >
               <div className="project-image-box">
                 {brokenImages[project.id] ? (
                   <div className="project-image-fallback" aria-label={`${project.title} preview`}>
@@ -207,7 +303,8 @@ export default function ProjectsSection({ onSelectProject }) {
                 </div>
               </div>
             </article>
-          ))}
+            )
+          )}
         </div>
 
         {PROJECTS.length > 4 && (
