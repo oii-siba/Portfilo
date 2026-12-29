@@ -4969,12 +4969,6 @@ h3,
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .oneko-companion {
-    display: none;
-  }
-}
-
 /* Clean Editorial Project Cards */
 .project-card.is-editorial-clean {
   cursor: pointer;
