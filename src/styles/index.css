@@ -2209,17 +2209,186 @@ h3,
 
 .projects-grid.is-list-view {
   grid-template-columns: 1fr;
+  gap: 14px;
 }
 
-.project-card.is-list-card {
+.project-list-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: opacity 0.24s ease, filter 0.24s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
-.project-card.is-list-card .project-image-box {
-  border-bottom: none;
-  border-right: var(--border-width) solid var(--border);
+.projects-grid.is-list-view.has-hovered-row .project-list-row:not(.is-hovered) {
+  opacity: 0.32;
+  filter: blur(1.6px);
+}
+
+.project-list-row.is-hovered {
+  z-index: 30;
+  opacity: 1;
+  filter: none;
+}
+
+.project-list-hover-preview {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 8px;
+  width: 280px;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background-color: var(--card-bg);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 40;
+  animation: listPreviewPop 0.22s var(--ease-editorial) both;
+}
+
+.project-list-hover-img {
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-list-hover-arrow {
+  position: absolute;
+  left: 42%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.75);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #111111;
+  border: 1.25px solid rgba(17, 24, 39, 0.14);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s var(--ease-editorial);
+}
+
+.project-list-row.is-hovered .project-list-hover-arrow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@keyframes listPreviewPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (hover: none), (max-width: 768px) {
+  .projects-grid.is-list-view.has-hovered-row .project-list-row:not(.is-hovered) {
+    opacity: 1;
+    filter: none;
+  }
+
+  .project-list-hover-preview,
+  .project-list-hover-arrow {
+    display: none;
+  }
+}
+
+.project-list-logo-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  border: 1.25px solid var(--border);
+  background-color: var(--card-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  flex-shrink: 0;
+}
+
+.project-list-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.project-list-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.project-list-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.project-list-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.project-list-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-list-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.25px solid var(--border);
+  background-color: var(--card-subtle);
+  color: var(--text-primary);
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.project-list-icon-btn:hover {
+  transform: translateY(-1px);
+  background-color: var(--text-primary);
+  color: var(--card-bg);
+}
+
+@media (max-width: 600px) {
+  .project-list-row {
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+  }
+
+  .project-list-logo-box {
+    width: 44px;
+    height: 44px;
+  }
+
+  .project-list-right {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .project-featured-badge {
@@ -2398,20 +2567,75 @@ h3,
   gap: 18px;
 }
 
-.tech-categories-grid {
+.tech-minimal-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+  padding-top: 4px;
+}
+
+.tech-minimal-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.tech-minimal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  filter: grayscale(100%) contrast(1.06);
+  opacity: 0.85;
+  transition: filter 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tech-minimal-item:hover .tech-minimal-icon {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.tech-minimal-name {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .tech-minimal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tech-minimal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 14px;
+  }
 }
 
 .tech-category-box {
-  padding: 16px;
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-card);
-  background-color: var(--card-bg);
+  padding: 4px 0 14px;
+  border: none;
+  border-bottom: 1px solid var(--divider);
+  border-radius: 0;
+  background: transparent;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+}
+
+.tech-category-box:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .tech-category-head {
@@ -4504,12 +4728,12 @@ h3,
 
 
 .project-title-logo {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  object-fit: cover;
-  border: 1.25px solid var(--border);
-  background-color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  object-fit: contain;
+  border: none;
+  background: transparent;
   flex-shrink: 0;
 }
 
@@ -4794,12 +5018,13 @@ h3,
 }
 
 .pd-title-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  object-fit: cover;
-  border: 1.5px solid var(--border);
-  background: #ffffff;
+  width: 46px;
+  height: 46px;
+  border-radius: 0;
+  object-fit: contain;
+  border: none;
+  background: transparent;
+  flex-shrink: 0;
 }
 
 .pd-title {
@@ -4986,12 +5211,51 @@ h3,
 }
 
 @media (max-width: 768px) {
+  .brand-avatar-ring {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-siba-wordmark {
+    height: 26px;
+  }
+
+  .sky-weather-pill {
+    font-size: 0.72rem;
+  }
+
   .project-detail-card {
-    padding: 22px 18px 28px;
+    padding: 12px 4px 108px;
+    gap: 18px;
   }
 
   .pd-glance-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pd-hero-img {
+    max-height: 280px;
+  }
+
+  .pd-floating-pill {
+    bottom: 64px;
+    min-width: 172px;
+    padding: 6px 8px 6px 12px;
+    font-size: 0.74rem;
+  }
+
+  .resume-preview-frame {
+    height: 280px;
+  }
+
+  .floating-control-panel {
+    gap: 6px;
+  }
+
+  .float-ctrl-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
   }
 }
 
@@ -5002,6 +5266,7 @@ h3,
 
 .page-shell {
   position: relative;
+  overflow-x: clip;
 }
 
 .sky-backdrop-wrap {
@@ -5111,6 +5376,8 @@ h3,
 }
 
 .sky-meta-bar {
+  position: relative;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -5136,21 +5403,20 @@ h3,
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(17, 24, 39, 0.24);
-  background-color: rgba(255, 255, 255, 0.56);
-  color: #111827;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
 .sky-backdrop-wrap.is-night .sky-weather-pill {
-  border-color: rgba(226, 232, 240, 0.28);
-  background-color: rgba(15, 23, 42, 0.58);
-  color: #F8FAFC;
+  background: transparent;
+  border: none;
+  color: #E2E8F0;
 }
 
 .sky-meta-item {
