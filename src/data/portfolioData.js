@@ -362,9 +362,8 @@ export const ANALYTICS_CONFIG = {
 };
 
 export const SPOTIFY_CONFIG = {
-  // Set this to your serverless endpoint (e.g. "/api/spotify" on Vercel/Netlify)
-  // that returns: { isPlaying, title, artists, cover, durationMs, progressMs, songUrl }
-  apiEndpoint: '',
+  // Vercel serverless endpoint returning live Now Playing + Recently Played fallback
+  apiEndpoint: '/api/spotify',
   pollIntervalMs: 15000,
 };
 
