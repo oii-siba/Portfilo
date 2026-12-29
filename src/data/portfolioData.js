@@ -364,7 +364,7 @@ export const ANALYTICS_CONFIG = {
 export const SPOTIFY_CONFIG = {
   // Vercel serverless endpoint returning live Now Playing + Recently Played fallback
   apiEndpoint: '/api/spotify',
-  pollIntervalMs: 15000,
+  pollIntervalMs: 8000,
 };
 
 export const MUSIC_TRACK = {
