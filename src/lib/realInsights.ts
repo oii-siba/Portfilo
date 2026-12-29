@@ -110,3 +110,83 @@ export function recordAndReadRealInsights(): InsightsSnapshot {
     series,
   };
 }
+
+const ABACUS_BASE = 'https://abacus.jasoncameron.dev';
+const ABACUS_NS = 'sibsankar-maity-portfolio';
+
+async function abacusCall(action: 'hit' | 'get', key: string): Promise<number> {
+  try {
+    const res = await fetch(`${ABACUS_BASE}/${action}/${ABACUS_NS}/${key}`, {
+      cache: 'no-store',
+    });
+    if (!res.ok) return 0;
+    const data = await res.json();
+    return typeof data?.value === 'number' ? data.value : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Records and fetches shared global cookie-free analytics so every browser
+ * and device displays the exact same live Visitors, Views, Today, and 7-day chart.
+ */
+export async function fetchGlobalRealInsights(): Promise<InsightsSnapshot | null> {
+  try {
+    const now = new Date();
+    const todayIso = toIsoLocal(now);
+
+    let isNewSession = true;
+    try {
+      if (sessionStorage.getItem(SESSION_KEY)) {
+        isNewSession = false;
+      } else {
+        sessionStorage.setItem(SESSION_KEY, '1');
+      }
+    } catch {
+      isNewSession = true;
+    }
+
+    const visitorAction: 'hit' | 'get' = isNewSession ? 'hit' : 'get';
+
+    const days: { iso: string; label: string; isToday: boolean }[] = [];
+    for (let offset = 6; offset >= 0; offset--) {
+      const day = new Date(now);
+      day.setDate(now.getDate() - offset);
+      days.push({
+        iso: toIsoLocal(day),
+        label: formatShort(day),
+        isToday: offset === 0,
+      });
+    }
+
+    const [totalViews, totalVisitors, ...dailyValues] = await Promise.all([
+      abacusCall('hit', 'views'),
+      abacusCall(visitorAction, 'visitors'),
+      ...days.flatMap((d) => [
+        abacusCall(d.isToday ? 'hit' : 'get', `day-${d.iso}-views`),
+        abacusCall(d.isToday ? visitorAction : 'get', `day-${d.iso}-visitors`),
+      ]),
+    ]);
+
+    if (totalViews === 0 && totalVisitors === 0) return null;
+
+    const series: DailyInsightPoint[] = days.map((d, i) => ({
+      isoDate: d.iso,
+      date: d.label,
+      views: dailyValues[i * 2] ?? 0,
+      visitors: dailyValues[i * 2 + 1] ?? 0,
+    }));
+
+    const todayPoint = series[series.length - 1];
+    return {
+      dateRange: `${days[0].label} – ${days[days.length - 1].label}`,
+      totalVisitors: Math.max(totalVisitors, 1),
+      totalViews: Math.max(totalViews, 1),
+      todayVisitors: Math.max(todayPoint?.visitors ?? 0, 1),
+      series,
+    };
+  } catch {
+    return null;
+  }
+}

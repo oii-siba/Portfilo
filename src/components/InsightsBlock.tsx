@@ -1,6 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ANALYTICS_CONFIG } from '../data/portfolioData';
-import { recordAndReadRealInsights, type InsightsSnapshot } from '../lib/realInsights';
+import {
+  fetchGlobalRealInsights,
+  recordAndReadRealInsights,
+  type InsightsSnapshot,
+} from '../lib/realInsights';
 
 type SeriesFilter = 'all' | 'visitors' | 'views';
 
@@ -84,7 +88,14 @@ export default function InsightsBlock() {
         }
       }
 
-      // Real local cookie-free visit tracking (no fake hardcoded data)
+      // Shared global cookie-free visit tracking (same numbers across all devices)
+      const globalReal = await fetchGlobalRealInsights();
+      if (!cancelled && globalReal) {
+        setSnapshot(globalReal);
+        return;
+      }
+
+      // Offline fallback
       const localReal = recordAndReadRealInsights();
       if (!cancelled) {
         setSnapshot(localReal);
