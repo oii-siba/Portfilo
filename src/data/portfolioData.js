@@ -151,6 +151,7 @@ export const PROJECTS = [
     title: 'Zoya AI Assistance',
     date: 'Dec 2026',
     featured: true,
+    logo: '/images/logo-zoya.png',
     description: 'Real-time multimodal voice AI & Windows OS companion powered by Gemini Live API.',
     longDescription:
       'Zoya AI Assistance is an ultra-low-latency, full-duplex multimodal voice AI companion built on Google Gemini Multimodal Live WebSocket API. Speaks Bengali, English & Hindi, detects vocal emotion, sends background WhatsApp messages via Baileys, automates Windows apps & alarms, and features 6 handcrafted voice personas.',
@@ -166,6 +167,7 @@ export const PROJECTS = [
     title: 'TitanX Robotics',
     date: 'Dec 2026',
     featured: true,
+    logo: '/images/logo-titanx.png',
     description:
       'Next-generation robotics projects, autonomous drones, AI systems, and student engineering innovations.',
     longDescription:
@@ -182,6 +184,7 @@ export const PROJECTS = [
     title: 'TuneTogether',
     date: 'Dec 2026',
     featured: true,
+    logo: '/images/logo-listentogether.png',
     description:
       'Listen together in perfect sync across any device with QR room join, live chat & YouTube playback.',
     longDescription:
@@ -199,6 +202,7 @@ export const PROJECTS = [
     date: 'In Progress',
     featured: true,
     status: 'In Progress',
+    logo: '/images/logo-codevision.png',
     description:
       'Interactive 2D/3D code execution visualizer with multilingual AI & local Charvi TTS.',
     longDescription:
@@ -215,6 +219,7 @@ export const PROJECTS = [
     title: 'AI-Health',
     date: 'Dec 2026',
     featured: true,
+    logo: '/images/logo-aihealth.png',
     description:
       'Your smart health companion with AI symptom checker, skin detector & live assistant.',
     longDescription:
@@ -231,6 +236,7 @@ export const PROJECTS = [
     title: 'Robotics Builder',
     date: 'Dec 2026',
     featured: true,
+    logo: '/images/logo-robotics-builder.png',
     description:
       '3D visual robotics studio to design circuits, write firmware, and run live simulations.',
     longDescription:
