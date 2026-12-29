@@ -5766,23 +5766,25 @@ h3,
   .botanical-theme-bg {
     object-fit: contain;
     object-position: center bottom;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 72%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 72%, #000 100%);
   }
 
   .botanical-center-veil {
     background: radial-gradient(
-      ellipse 64% 52% at 50% 40%,
-      rgba(255, 255, 255, 0.96) 50%,
-      rgba(255, 255, 255, 0.72) 72%,
-      rgba(255, 255, 255, 0) 95%
+      ellipse 72% 58% at 50% 56%,
+      #ffffff 52%,
+      rgba(255, 255, 255, 0.88) 72%,
+      rgba(255, 255, 255, 0) 96%
     );
   }
 
   [data-theme='dark'] .botanical-center-veil {
     background: radial-gradient(
-      ellipse 64% 52% at 50% 40%,
-      rgba(7, 18, 34, 0.94) 50%,
-      rgba(7, 18, 34, 0.7) 72%,
-      rgba(7, 18, 34, 0) 95%
+      ellipse 72% 58% at 50% 56%,
+      #071222 52%,
+      rgba(7, 18, 34, 0.9) 72%,
+      rgba(7, 18, 34, 0) 96%
     );
   }
 }
