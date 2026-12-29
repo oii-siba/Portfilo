@@ -5292,6 +5292,11 @@ h3,
     font-size: 0.72rem;
   }
 
+  .sky-sun-orb,
+  .sky-moon-orb {
+    left: 54% !important;
+  }
+
   .project-detail-card {
     padding: 12px 4px 108px;
     gap: 18px;
