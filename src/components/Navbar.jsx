@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -79,16 +79,6 @@ export default function Navbar({ activeSection, onOpenContact, onNavigateSection
           </ul>
 
           <div className="nav-actions">
-            <button
-              type="button"
-              className="accent-action-btn desktop-only"
-              onClick={onOpenContact}
-              aria-label="Open quick contact form"
-              title="Let's Work Together"
-            >
-              <ArrowUpRight size={17} strokeWidth={2.5} />
-            </button>
-
             <button
               type="button"
               className="mobile-menu-btn"
