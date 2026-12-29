@@ -24,6 +24,7 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingControls from './components/FloatingControls';
 import MusicPlayer from './components/MusicPlayer';
+import OnekoCompanion from './components/OnekoCompanion';
 import Modal from './components/Modal';
 import { PERSONAL_INFO, EXPERIENCE_DATA, PROJECTS } from './data/portfolioData';
 
@@ -252,6 +253,7 @@ export default function App() {
       />
 
       <MusicPlayer soundEnabled={soundEnabled} />
+      <OnekoCompanion />
 
       {/* About Me Modal */}
       <Modal
