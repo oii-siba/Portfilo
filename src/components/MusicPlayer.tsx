@@ -389,7 +389,12 @@ export default function MusicPlayer({
         pinned
           ? undefined
           : (e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovered(false);
+              if (
+                !isTouchInteractionRef.current &&
+                !e.currentTarget.contains(e.relatedTarget as Node | null)
+              ) {
+                setHovered(false);
+              }
             }
       }
     >

@@ -4849,6 +4849,7 @@ h3,
   .mp-chip-btn {
     max-width: calc(100vw - 148px);
     font-size: 0.72rem;
+    touch-action: manipulation;
   }
 
   .vintage-botanical-footer {
