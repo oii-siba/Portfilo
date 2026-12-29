@@ -52,24 +52,24 @@ function WavesMark({ color }: { color: string }) {
       <circle cx="12" cy="12" r="12" fill={color} />
       <path
         d="M6.2 9.2c3.9-1.2 8.3-.9 11.6 1.1"
-        stroke="#000"
-        strokeOpacity=".82"
+        stroke="#FFFFFF"
+        strokeOpacity=".96"
         strokeWidth="2"
         strokeLinecap="round"
         fill="none"
       />
       <path
         d="M6.9 12.6c3.2-.9 6.7-.6 9.5 1"
-        stroke="#000"
-        strokeOpacity=".82"
+        stroke="#FFFFFF"
+        strokeOpacity=".96"
         strokeWidth="1.7"
         strokeLinecap="round"
         fill="none"
       />
       <path
         d="M7.6 15.7c2.5-.6 5.1-.4 7.3.8"
-        stroke="#000"
-        strokeOpacity=".82"
+        stroke="#FFFFFF"
+        strokeOpacity=".96"
         strokeWidth="1.4"
         strokeLinecap="round"
         fill="none"
@@ -522,6 +522,23 @@ export default function MusicPlayer({
         className={`mp-hover-bridge ${open ? 'is-open' : ''}`}
         style={{ bottom: chip.h, height: GAP }}
       />
+
+      {/* Handwritten listening note */}
+      <span
+        aria-hidden="true"
+        className={`mp-listening-note ${open ? 'is-hidden' : ''}`}
+      >
+        <span>what i&apos;m listening to.</span>
+        <svg viewBox="0 0 38 22" className="mp-listening-arrow" fill="none">
+          <path
+            d="M2 5 C16 2, 27 8, 33 18 M26 16 L33 19 L35 12"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
 
       <button
         ref={chipRef}
