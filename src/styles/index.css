@@ -4887,7 +4887,7 @@ h3,
   }
 
   .mp-chip-btn {
-    max-width: calc(100vw - 24px);
+    max-width: min(250px, 66vw);
     font-size: 0.72rem;
     touch-action: manipulation;
   }
