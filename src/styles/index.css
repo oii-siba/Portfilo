@@ -3201,11 +3201,17 @@ h3,
 
 @media (max-width: 768px) {
   .floating-control-panel {
-    top: auto;
-    right: auto;
-    left: 12px;
-    bottom: 12px;
-    padding: 4px;
+    top: 44px;
+    right: 54px;
+    left: auto;
+    bottom: auto;
+    padding: 0;
+    transition: top 0.25s ease, right 0.25s ease;
+  }
+
+  .floating-control-panel.is-scrolled {
+    top: 12px;
+    right: 12px;
   }
 
   .float-ctrl-label {
@@ -4846,14 +4852,21 @@ h3,
   }
 
   .floating-control-panel {
-    left: 12px;
-    bottom: 12px;
+    top: 44px;
+    right: 54px;
+    left: auto;
+    bottom: auto;
     z-index: 999;
     display: inline-flex;
   }
 
+  .floating-control-panel.is-scrolled {
+    top: 12px;
+    right: 12px;
+  }
+
   .mp-chip-btn {
-    max-width: calc(100vw - 148px);
+    max-width: calc(100vw - 24px);
     font-size: 0.72rem;
     touch-action: manipulation;
   }

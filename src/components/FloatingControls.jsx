@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { FileText, Volume2, VolumeX, Sun, MoonStar } from 'lucide-react';
 
 export default function FloatingControls({
@@ -8,8 +8,20 @@ export default function FloatingControls({
   onToggleSound,
   onOpenResume,
 }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <aside className="floating-control-panel" aria-label="Quick Floating Controls">
+    <aside
+      className={`floating-control-panel ${scrolled ? 'is-scrolled' : ''}`}
+      aria-label="Quick Floating Controls"
+    >
       <button
         type="button"
         className="float-ctrl-btn"
