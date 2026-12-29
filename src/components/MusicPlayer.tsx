@@ -180,34 +180,133 @@ export default function MusicPlayer({
   const [playing, setPlaying] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
 
-  // Optional live Spotify endpoint polling when SPOTIFY_CONFIG.apiEndpoint is set
+  // Live polling: tries /api/spotify first, falls back directly to ListenBrainz (CORS=*)
   useEffect(() => {
-    if (!SPOTIFY_CONFIG.apiEndpoint) return;
     let cancelled = false;
+    const LB_USER = encodeURIComponent('Sibsankar Maity');
 
-    const fetchSpotify = async () => {
+    const applyTrack = (
+      next: {
+        title: string;
+        artists: string;
+        durationMs: number;
+        cover?: string;
+        songUrl?: string;
+        isPlaying: boolean;
+        progressMs?: number;
+      }
+    ) => {
+      if (cancelled) return;
+      setSpotifyTrack({
+        title: next.title,
+        artists: next.artists,
+        durationMs: next.durationMs || 180_000,
+        cover: next.cover,
+        songUrl: next.songUrl,
+      });
+      if (typeof next.progressMs === 'number') {
+        posRef.current = next.progressMs;
+        setPosition(next.progressMs);
+      }
+      setPlaying(next.isPlaying);
+    };
+
+    const fetchCoverFallback = async (title: string, artists: string) => {
       try {
-        const res = await fetch(SPOTIFY_CONFIG.apiEndpoint);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (cancelled || !data?.title) return;
-        setSpotifyTrack({
-          title: data.title,
-          artists: data.artists || 'Spotify',
-          durationMs: data.durationMs || 180_000,
-          cover: data.cover,
-          songUrl: data.songUrl,
-        });
-        if (typeof data.progressMs === 'number') {
-          posRef.current = data.progressMs;
-          setPosition(data.progressMs);
+        const res = await fetch(
+          `https://itunes.apple.com/search?term=${encodeURIComponent(
+            `${title} ${artists}`
+          )}&media=music&limit=1`
+        );
+        if (!res.ok) return '';
+        const json = await res.json();
+        const art = json?.results?.[0]?.artworkUrl100;
+        return typeof art === 'string' ? art.replace('100x100bb', '600x600bb') : '';
+      } catch {
+        return '';
+      }
+    };
+
+    const fetchDirectListenBrainz = async () => {
+      try {
+        const nowRes = await fetch(
+          `https://api.listenbrainz.org/1/user/${LB_USER}/playing-now`,
+          { cache: 'no-store' }
+        );
+        if (nowRes.ok) {
+          const nowJson = await nowRes.json();
+          const l = nowJson?.payload?.listens?.[0];
+          const meta = l?.track_metadata;
+          if (meta?.track_name) {
+            const artists = meta.artist_name || 'Spotify';
+            const cover = await fetchCoverFallback(meta.track_name, artists);
+            applyTrack({
+              title: meta.track_name,
+              artists,
+              durationMs: Number(meta.additional_info?.duration_ms) || 180_000,
+              cover,
+              songUrl: meta.additional_info?.spotify_id || meta.additional_info?.origin_url || '',
+              isPlaying: true,
+              progressMs: 12_000,
+            });
+            return;
+          }
         }
-        if (typeof data.isPlaying === 'boolean') {
-          setPlaying(data.isPlaying);
+
+        const recRes = await fetch(
+          `https://api.listenbrainz.org/1/user/${LB_USER}/listens?count=1`,
+          { cache: 'no-store' }
+        );
+        if (recRes.ok) {
+          const recJson = await recRes.json();
+          const l = recJson?.payload?.listens?.[0];
+          const meta = l?.track_metadata;
+          if (meta?.track_name) {
+            const artists = meta.artist_name || 'Spotify';
+            const cover = await fetchCoverFallback(meta.track_name, artists);
+            applyTrack({
+              title: meta.track_name,
+              artists,
+              durationMs: Number(meta.additional_info?.duration_ms) || 180_000,
+              cover,
+              songUrl: meta.additional_info?.spotify_id || meta.additional_info?.origin_url || '',
+              isPlaying: false,
+              progressMs: 0,
+            });
+          }
         }
       } catch {
-        // Keep fallback demo track when endpoint is unreachable
+        // Keep fallback demo track when offline
       }
+    };
+
+    const fetchSpotify = async () => {
+      if (SPOTIFY_CONFIG.apiEndpoint) {
+        try {
+          const res = await fetch(SPOTIFY_CONFIG.apiEndpoint, { cache: 'no-store' });
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) {
+            const data = await res.json();
+            if (data?.title) {
+              const cover =
+                data.cover || (await fetchCoverFallback(data.title, data.artists || ''));
+              applyTrack({
+                title: data.title,
+                artists: data.artists || 'Spotify',
+                durationMs: data.durationMs || 180_000,
+                cover,
+                songUrl: data.songUrl,
+                isPlaying: Boolean(data.isPlaying),
+                progressMs: typeof data.progressMs === 'number' ? data.progressMs : 0,
+              });
+              return;
+            }
+          }
+        } catch {
+          // Fall through to direct ListenBrainz fetch
+        }
+      }
+      await fetchDirectListenBrainz();
     };
 
     fetchSpotify();
