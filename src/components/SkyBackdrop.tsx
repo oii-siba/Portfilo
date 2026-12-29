@@ -1,20 +1,9 @@
 import { useEffect, useId, useState } from 'react';
-import {
-  MapPin,
-  Clock,
-  Sun,
-  Moon,
-  CloudSun,
-  Cloud,
-  CloudFog,
-  CloudRain,
-} from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface WeatherState {
   tempC: number | null;
   condition: string;
-  code: number | null;
 }
 
 type RGB = [number, number, number];
@@ -87,33 +76,12 @@ function getLocalClock(): string {
   }
 }
 
-function WeatherConditionIcon({
-  code,
-  isNight,
-}: {
-  code: number | null;
-  isNight: boolean;
-}) {
-  if (code === null || code === 0) {
-    return isNight ? (
-      <Moon size={13} strokeWidth={2.2} />
-    ) : (
-      <Sun size={13} strokeWidth={2.2} />
-    );
-  }
-  if (code <= 3) return <CloudSun size={13} strokeWidth={2.2} />;
-  if (code <= 48) return <CloudFog size={13} strokeWidth={2.2} />;
-  if (code <= 82) return <CloudRain size={13} strokeWidth={2.2} />;
-  return <Cloud size={13} strokeWidth={2.2} />;
-}
-
 export default function SkyBackdrop({ theme }: { theme: 'light' | 'dark' }) {
   const uid = useId().replace(/:/g, '');
   const cloudFilterId = `sky-cloud-${uid}`;
   const [weather, setWeather] = useState<WeatherState>({
     tempC: null,
     condition: 'clear sky',
-    code: null,
   });
   const [timeStr, setTimeStr] = useState<string>(() => getLocalClock());
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -137,7 +105,6 @@ export default function SkyBackdrop({ theme }: { theme: 'light' | 'dark' }) {
         setWeather({
           tempC: Math.round(data.current.temperature_2m),
           condition: weatherCodeToLabel(code),
-          code,
         });
       } catch {
         // Keep graceful fallback
@@ -310,26 +277,13 @@ export default function SkyBackdrop({ theme }: { theme: 'light' | 'dark' }) {
       {/* Top Live Weather, Location, Time & Handwritten Sky Note */}
       <div className="container sky-meta-bar">
         <div className="sky-weather-cluster">
-          <div className="sky-weather-pill" aria-label="Live location, weather, and local time">
-            <span className="sky-meta-item">
-              <MapPin size={12} strokeWidth={2.3} aria-hidden="true" />
-              <span>Purba Medinipur, WB</span>
-            </span>
-            <span className="sky-meta-sep" aria-hidden="true">·</span>
-            <span className="sky-meta-item">
-              <WeatherConditionIcon code={weather.code} isNight={p >= 0.72} />
-              <span>
-                {weather.tempC !== null
-                  ? `${weather.tempC}°C, ${weather.condition}`
-                  : weather.condition}
-              </span>
-            </span>
-            <span className="sky-meta-sep" aria-hidden="true">·</span>
-            <span className="sky-meta-item">
-              <Clock size={12} strokeWidth={2.3} aria-hidden="true" />
-              <span>{timeStr}</span>
-            </span>
-          </div>
+          <span className="sky-weather-pill" aria-label="Live location, weather, and local time">
+            Purba Medinipur, WB ·{' '}
+            {weather.tempC !== null
+              ? `${weather.tempC}°C, ${weather.condition}`
+              : weather.condition}{' '}
+            · {timeStr}
+          </span>
 
           <span className="sky-hand-note" aria-hidden="true">
             <svg viewBox="0 0 42 18" className="sky-arrow-svg" fill="none">
