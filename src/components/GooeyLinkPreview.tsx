@@ -67,6 +67,7 @@ export default function GooeyLinkPreview({
   href,
   label,
   handle,
+  description,
   platform,
   external = true,
   className = '',
@@ -123,9 +124,11 @@ export default function GooeyLinkPreview({
   }, [open, handleClose]);
 
   const isWebUrl = href.startsWith('http://') || href.startsWith('https://');
-  const screenshotUrl = isWebUrl
-    ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(href)}?w=640`
-    : null;
+  const allowsScreenshot = platform === 'github' || !platform;
+  const screenshotUrl =
+    isWebUrl && allowsScreenshot
+      ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(href)}?w=640`
+      : null;
 
   const domain = getDomain(href, platform);
   const shortUrl = getShortUrl(href, platform);
@@ -229,16 +232,28 @@ export default function GooeyLinkPreview({
                 onError={() => setImgError(true)}
               />
             </>
-          ) : (
+          ) : platform === 'email' ? (
             <div className="glp-live-fallback">
-              {platform === 'email' ? (
-                <>
-                  <Mail size={18} strokeWidth={2} />
-                  <span>{handle}</span>
-                </>
-              ) : (
-                <span>{href.replace(/^https?:\/\//, '')}</span>
-              )}
+              <Mail size={18} strokeWidth={2} />
+              <span>{handle}</span>
+            </div>
+          ) : (
+            <div className="glp-profile-card">
+              <div className={`glp-profile-banner is-${platform || 'default'}`} />
+              <div className="glp-profile-body">
+                <img
+                  src="/images/hero-portrait.jpg"
+                  alt="Sibsankar Maity"
+                  className="glp-profile-avatar"
+                />
+                <div className="glp-profile-info">
+                  <div className="glp-profile-name">Sibsankar Maity</div>
+                  <div className="glp-profile-handle">{handle}</div>
+                  {description && (
+                    <p className="glp-profile-desc">{description}</p>
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </div>
