@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowUpRight, Mail } from 'lucide-react';
 
 export type PreviewPlatform = 'github' | 'linkedin' | 'twitter' | 'instagram' | 'facebook' | 'email';
@@ -87,6 +88,12 @@ export default function GooeyLinkPreview({
   const [imgError, setImgError] = useState(false);
   const [shiftX, setShiftX] = useState(0);
   const [placeBelow, setPlaceBelow] = useState(false);
+  const [portalPos, setPortalPos] = useState<{
+    left: number;
+    top?: number;
+    bottom?: number;
+    width: number;
+  }>({ left: 0, bottom: 0, width: 254 });
 
   const handleOpen = useCallback(() => {
     if (closeTimer.current !== null) {
@@ -96,12 +103,19 @@ export default function GooeyLinkPreview({
     if (wrapperRef.current && typeof window !== 'undefined') {
       const rect = wrapperRef.current.getBoundingClientRect();
       const vw = window.innerWidth;
+      const vh = window.innerHeight;
       const cardW = vw <= 768 ? Math.min(240, vw - 28) : 254;
       const margin = 14;
       const idealLeft = rect.left + rect.width / 2 - cardW / 2;
       const clampedLeft = Math.min(Math.max(idealLeft, margin), vw - cardW - margin);
+      const shouldPlaceBelow = rect.top < 290 && vh - rect.bottom >= 230;
       setShiftX(Math.round(clampedLeft - idealLeft));
-      setPlaceBelow(rect.top < 250);
+      setPlaceBelow(shouldPlaceBelow);
+      setPortalPos(
+        shouldPlaceBelow
+          ? { left: Math.round(clampedLeft), top: Math.round(rect.bottom + 10), width: cardW }
+          : { left: Math.round(clampedLeft), bottom: Math.round(vh - rect.top + 10), width: cardW }
+      );
     }
     setHasHoveredOnce(true);
     setOpen(true);
@@ -207,75 +221,92 @@ export default function GooeyLinkPreview({
         </div>
       )}
 
-      {/* Browser-Tab Style Live Webpage Preview Card */}
-      <a
-        href={href}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
-        className={`glp-preview-card ${open ? 'is-open' : ''} ${placeBelow ? 'is-below' : ''}`}
-        style={{ marginLeft: `${shiftX}px` }}
-        role="tooltip"
-        aria-hidden={!open}
-        tabIndex={open ? 0 : -1}
-      >
-        <div className="glp-tab-header">
-          <div className="glp-tab-title-row">
-            <span className="glp-platform-name">{pageTitle}</span>
-            <ArrowUpRight size={13} strokeWidth={2.3} className="glp-card-arrow" />
-          </div>
-          <span className="glp-domain">{domain}</span>
-        </div>
+      {/* Browser-Tab Style Live Webpage Preview Card (Portaled to body to avoid overflow clipping) */}
+      {typeof document !== 'undefined' &&
+        (open || gooey) &&
+        createPortal(
+          <a
+            href={href}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+            className={`glp-preview-card glp-preview-portal ${open ? 'is-open' : ''} ${placeBelow ? 'is-below' : ''}`}
+            style={{
+              left: `${portalPos.left}px`,
+              width: `${portalPos.width}px`,
+              ...(portalPos.top !== undefined
+                ? { top: `${portalPos.top}px`, bottom: 'auto' }
+                : { bottom: `${portalPos.bottom}px`, top: 'auto' }),
+            }}
+            role="tooltip"
+            aria-hidden={!open}
+            tabIndex={open ? 0 : -1}
+            onMouseEnter={() => {
+              if (!isTouchRef.current) handleOpen();
+            }}
+            onMouseLeave={() => {
+              if (!isTouchRef.current) handleClose();
+            }}
+          >
+            <div className="glp-tab-header">
+              <div className="glp-tab-title-row">
+                <span className="glp-platform-name">{pageTitle}</span>
+                <ArrowUpRight size={13} strokeWidth={2.3} className="glp-card-arrow" />
+              </div>
+              <span className="glp-domain">{domain}</span>
+            </div>
 
-        <div className="glp-live-frame">
-          {screenshotUrl && hasHoveredOnce && !imgError ? (
-            <>
-              {!imgLoaded && (
-                <div className="glp-live-loading">
-                  <span>Loading live preview...</span>
+            <div className="glp-live-frame">
+              {screenshotUrl && hasHoveredOnce && !imgError ? (
+                <>
+                  {!imgLoaded && (
+                    <div className="glp-live-loading">
+                      <span>Loading live preview...</span>
+                    </div>
+                  )}
+                  <img
+                    src={screenshotUrl}
+                    alt={`Live preview of ${pageTitle}`}
+                    className={`glp-live-screenshot ${imgLoaded ? 'is-loaded' : ''}`}
+                    onLoad={() => setImgLoaded(true)}
+                    onError={() => setImgError(true)}
+                  />
+                </>
+              ) : platform === 'email' ? (
+                <div className="glp-live-fallback">
+                  <Mail size={18} strokeWidth={2} />
+                  <span>{handle}</span>
+                </div>
+              ) : (
+                <div className="glp-profile-card">
+                  <div className={`glp-profile-banner is-${platform || 'default'}`} />
+                  <div className="glp-profile-body">
+                    <img
+                      src="/images/hero-portrait.jpg"
+                      alt="Sibsankar Maity"
+                      className="glp-profile-avatar"
+                    />
+                    <div className="glp-profile-info">
+                      <div className="glp-profile-name">Sibsankar Maity</div>
+                      <div className="glp-profile-handle">{handle}</div>
+                      {description && (
+                        <p className="glp-profile-desc">{description}</p>
+                      )}
+                    </div>
+                  </div>
                 </div>
               )}
-              <img
-                src={screenshotUrl}
-                alt={`Live preview of ${pageTitle}`}
-                className={`glp-live-screenshot ${imgLoaded ? 'is-loaded' : ''}`}
-                onLoad={() => setImgLoaded(true)}
-                onError={() => setImgError(true)}
-              />
-            </>
-          ) : platform === 'email' ? (
-            <div className="glp-live-fallback">
-              <Mail size={18} strokeWidth={2} />
-              <span>{handle}</span>
             </div>
-          ) : (
-            <div className="glp-profile-card">
-              <div className={`glp-profile-banner is-${platform || 'default'}`} />
-              <div className="glp-profile-body">
-                <img
-                  src="/images/hero-portrait.jpg"
-                  alt="Sibsankar Maity"
-                  className="glp-profile-avatar"
-                />
-                <div className="glp-profile-info">
-                  <div className="glp-profile-name">Sibsankar Maity</div>
-                  <div className="glp-profile-handle">{handle}</div>
-                  {description && (
-                    <p className="glp-profile-desc">{description}</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
 
-        <div className="glp-card-footer">
-          <span className="glp-footer-url">{shortUrl}</span>
-          <span className="glp-footer-open">
-            <span>Open</span>
-            <ArrowUpRight size={12} strokeWidth={2.4} />
-          </span>
-        </div>
-      </a>
+            <div className="glp-card-footer">
+              <span className="glp-footer-url">{shortUrl}</span>
+              <span className="glp-footer-open">
+                <span>Open</span>
+                <ArrowUpRight size={12} strokeWidth={2.4} />
+              </span>
+            </div>
+          </a>,
+          document.body
+        )}
 
       {/* Actual Interactive Link */}
       <a
