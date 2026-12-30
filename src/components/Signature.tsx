@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
 import { layoutSignatureText } from '../lib/signature-paths';
 
 export type SignatureInkMode = 'calligraphy' | 'outline';
@@ -47,7 +46,6 @@ export function Signature({
 }: SignatureProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hasEntered, setHasEntered] = useState(false);
-  const [localReplay, setLocalReplay] = useState(0);
 
   const isCustomSiba = text.trim().toLowerCase() === 'siba';
   const layout = useMemo(() => layoutSignatureText(text), [text]);
@@ -78,14 +76,6 @@ export function Signature({
   const active = inView ? hasEntered : true;
   const fillDuration = Math.max(0.8, duration * 0.35);
   const fillDelayBase = delay + Math.max(0.4, duration * 0.8);
-
-  const handleReplay = () => {
-    setHasEntered(false);
-    requestAnimationFrame(() => {
-      setLocalReplay((n) => n + 1);
-      setHasEntered(true);
-    });
-  };
 
   const renderPaths = () => {
     if (isCustomSiba) {
@@ -181,7 +171,7 @@ export function Signature({
     >
       <div className="compose-signature-stage">
         <svg
-          key={`${text}-${inkMode}-${replayKey}-${localReplay}`}
+          key={`${text}-${inkMode}-${replayKey}`}
           viewBox={isCustomSiba ? CUSTOM_SIBA_VIEWBOX : layout.viewBox}
           fill="none"
           aria-hidden="true"
@@ -190,16 +180,6 @@ export function Signature({
         >
           {renderPaths()}
         </svg>
-
-        <button
-          type="button"
-          className="sig-replay-btn"
-          onClick={handleReplay}
-          title="Replay signature animation"
-          aria-label="Replay signature animation"
-        >
-          <RotateCcw size={13} strokeWidth={2.2} />
-        </button>
       </div>
     </div>
   );
