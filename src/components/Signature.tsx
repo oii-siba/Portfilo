@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { layoutSignatureText } from '../lib/signature-paths';
 
@@ -19,17 +19,25 @@ export interface SignatureProps {
 }
 
 const SIZE_HEIGHTS: Record<NonNullable<SignatureProps['size']>, string> = {
-  sm: '44px',
-  md: '64px',
-  lg: '92px',
+  sm: '36px',
+  md: '48px',
+  lg: '64px',
 };
+
+const CUSTOM_SIBA_VIEWBOX = '0 0 443.0 207.0';
+
+const CUSTOM_SIBA_S_PATH =
+  'M157.0 8.5 C163.8 8.5 180.8 8.3 188.5 9.0 C196.3 9.8 199.7 11.7 203.5 13.0 C207.3 14.3 208.8 14.9 211.5 17.0 C214.3 19.1 218.3 23.3 220.0 25.5 C221.8 27.8 221.7 28.7 222.0 30.5 C222.3 32.3 222.7 34.2 222.0 36.5 C221.3 38.8 219.9 42.1 218.0 44.5 C216.1 46.9 214.1 48.9 210.5 51.0 C206.9 53.1 199.7 55.8 196.5 57.0 C193.3 58.2 194.0 58.0 191.5 58.0 C189.0 58.0 183.8 57.9 181.5 57.0 C179.3 56.1 178.4 53.6 178.0 52.5 C177.6 51.4 178.4 51.1 179.0 50.5 C179.6 49.9 179.3 49.4 181.5 49.0 C183.8 48.6 189.5 48.8 192.5 48.0 C195.5 47.2 197.6 45.6 199.5 44.0 C201.4 42.4 203.1 39.9 204.0 38.5 C204.9 37.1 205.0 36.8 205.0 35.5 C205.0 34.2 205.4 32.4 204.0 30.5 C202.6 28.6 199.4 25.6 196.5 24.0 C193.6 22.4 193.2 21.7 186.5 21.0 C179.8 20.3 164.8 19.7 156.5 20.0 C148.2 20.3 143.3 21.5 136.5 23.0 C129.7 24.5 121.5 26.7 115.5 29.0 C109.5 31.3 103.9 34.8 100.5 37.0 C97.1 39.3 96.3 40.9 95.0 42.5 C93.8 44.1 93.3 45.0 93.0 46.5 C92.7 48.0 91.9 49.4 93.0 51.5 C94.1 53.6 97.3 57.1 99.5 59.0 C101.8 60.9 93.8 58.2 106.5 63.0 C119.2 67.8 162.0 82.8 175.5 88.0 C189.0 93.2 183.2 91.3 187.5 94.0 C191.8 96.7 197.9 100.8 201.5 104.0 C205.1 107.3 207.3 110.8 209.0 113.5 C210.8 116.3 211.5 117.0 212.0 120.5 C212.5 124.0 213.2 129.7 212.0 134.5 C210.8 139.3 208.3 144.8 205.0 149.5 C201.8 154.3 198.4 158.3 192.5 163.0 C186.6 167.8 178.3 173.5 169.5 178.0 C160.7 182.5 148.7 187.0 139.5 190.0 C130.3 193.0 123.2 194.5 114.5 196.0 C105.8 197.5 96.3 198.7 87.5 199.0 C78.7 199.3 69.5 199.0 61.5 198.0 C53.5 197.0 45.8 195.2 39.5 193.0 C33.2 190.8 27.4 187.4 23.5 185.0 C19.6 182.6 18.4 181.6 16.0 178.5 C13.6 175.4 10.3 170.7 9.0 166.5 C7.7 162.3 7.5 157.5 8.0 153.5 C8.5 149.5 9.8 146.3 12.0 142.5 C14.3 138.8 18.1 134.3 21.5 131.0 C24.9 127.8 28.2 125.5 32.5 123.0 C36.8 120.5 41.7 118.2 47.5 116.0 C53.3 113.8 61.8 111.3 67.5 110.0 C73.2 108.7 74.2 108.2 81.5 108.0 C88.8 107.8 104.2 108.0 111.5 109.0 C118.8 110.0 122.8 112.8 125.5 114.0 C128.3 115.3 127.6 115.4 128.0 116.5 C128.4 117.6 128.9 119.6 128.0 120.5 C127.1 121.4 124.4 122.3 122.5 122.0 C120.6 121.8 119.7 119.8 116.5 119.0 C113.3 118.2 109.7 117.2 103.5 117.0 C97.3 116.8 88.0 116.7 79.5 118.0 C71.0 119.3 59.3 122.5 52.5 125.0 C45.7 127.5 42.4 130.1 38.5 133.0 C34.6 135.9 31.1 139.9 29.0 142.5 C26.9 145.1 26.7 145.5 26.0 148.5 C25.3 151.5 24.7 157.3 25.0 160.5 C25.3 163.7 26.8 165.4 28.0 167.5 C29.3 169.6 30.6 171.3 32.5 173.0 C34.4 174.8 36.8 176.5 39.5 178.0 C42.2 179.5 44.0 180.7 48.5 182.0 C53.0 183.3 60.0 185.2 66.5 186.0 C73.0 186.8 83.8 187.0 87.5 187.0 C91.2 187.0 85.0 186.3 88.5 186.0 C92.0 185.7 100.7 186.2 108.5 185.0 C116.3 183.8 127.5 181.3 135.5 179.0 C143.5 176.7 150.3 173.8 156.5 171.0 C162.7 168.2 167.1 166.1 172.5 162.0 C177.9 157.9 185.4 150.6 189.0 146.5 C192.6 142.4 193.0 140.7 194.0 137.5 C195.0 134.3 195.3 130.5 195.0 127.5 C194.7 124.5 193.9 122.3 192.0 119.5 C190.1 116.8 188.6 114.4 183.5 111.0 C178.4 107.6 173.3 103.8 161.5 99.0 C149.7 94.2 124.3 86.5 112.5 82.0 C100.7 77.5 95.9 75.1 90.5 72.0 C85.1 68.9 82.6 66.8 80.0 63.5 C77.4 60.3 75.7 55.7 75.0 52.5 C74.3 49.3 75.0 47.2 76.0 44.5 C77.0 41.8 78.8 39.1 81.0 36.5 C83.3 33.9 86.4 31.3 89.5 29.0 C92.6 26.8 93.8 25.5 99.5 23.0 C105.2 20.5 115.5 16.3 123.5 14.0 C131.5 11.7 141.9 9.9 147.5 9.0 C153.1 8.1 150.2 8.5 157.0 8.5 Z';
+
+const CUSTOM_SIBA_IBA_PATH =
+  'M323.0 19.5 C324.8 19.3 326.7 18.7 328.5 20.0 C330.3 21.3 333.1 24.3 334.0 27.5 C334.9 30.8 334.3 36.3 334.0 39.5 C333.7 42.7 335.0 40.0 332.0 46.5 C329.0 53.0 321.2 69.5 316.0 78.5 C310.8 87.5 305.8 94.0 301.0 100.5 C296.2 107.0 290.2 111.7 287.0 117.5 C283.8 123.3 280.8 134.9 282.0 135.5 C283.3 136.1 290.3 124.6 294.5 121.0 C298.8 117.4 303.7 115.0 307.5 114.0 C311.3 113.0 314.9 114.1 317.5 115.0 C320.1 115.9 321.6 117.4 323.0 119.5 C324.4 121.6 325.8 124.1 326.0 127.5 C326.3 130.9 323.6 138.1 324.5 140.0 C325.4 141.9 328.7 139.8 331.5 139.0 C334.3 138.2 337.3 138.2 341.5 135.0 C345.7 131.8 352.7 123.2 356.5 120.0 C360.3 116.8 361.2 117.0 364.5 116.0 C367.8 115.0 372.5 113.7 376.5 114.0 C380.5 114.3 385.8 116.6 388.5 118.0 C391.3 119.4 392.1 120.8 393.0 122.5 C393.9 124.3 394.1 127.3 394.0 128.5 C393.9 129.8 393.4 129.8 392.5 130.0 C391.6 130.3 390.3 130.7 388.5 130.0 C386.7 129.3 384.0 126.7 381.5 126.0 C379.0 125.3 376.2 125.3 373.5 126.0 C370.8 126.7 367.9 128.4 365.5 130.0 C363.1 131.6 361.3 132.9 359.0 135.5 C356.8 138.1 353.3 142.2 352.0 145.5 C350.7 148.8 350.8 153.4 351.0 155.5 C351.3 157.6 352.4 157.8 353.5 158.0 C354.6 158.3 355.5 158.2 357.5 157.0 C359.5 155.8 362.1 154.6 365.5 151.0 C368.9 147.4 374.7 138.8 378.0 135.5 C381.3 132.2 383.4 131.6 385.5 131.0 C387.6 130.4 389.1 131.3 390.5 132.0 C391.9 132.8 393.8 132.4 394.0 135.5 C394.3 138.6 392.2 147.3 392.0 150.5 C391.8 153.7 392.3 153.3 393.0 154.5 C393.8 155.8 395.1 157.4 396.5 158.0 C397.9 158.6 399.0 159.2 401.5 158.0 C404.0 156.8 407.0 155.3 411.5 151.0 C416.0 146.7 424.8 135.3 428.5 132.0 C432.2 128.7 432.4 130.9 433.5 131.0 C434.6 131.1 434.8 131.6 435.0 132.5 C435.3 133.4 438.4 131.9 435.0 136.5 C431.6 141.1 419.3 155.1 414.5 160.0 C409.8 164.9 409.2 164.5 406.5 166.0 C403.8 167.5 401.2 168.5 398.5 169.0 C395.8 169.5 392.7 169.3 390.5 169.0 C388.3 168.7 387.4 168.8 385.5 167.0 C383.6 165.3 380.3 161.3 379.0 158.5 C377.7 155.7 380.4 148.9 377.5 150.0 C374.6 151.1 365.3 162.0 361.5 165.0 C357.7 168.0 357.2 167.5 354.5 168.0 C351.8 168.5 347.7 168.3 345.5 168.0 C343.3 167.7 342.9 167.3 341.5 166.0 C340.1 164.8 337.9 161.9 337.0 160.5 C336.1 159.1 336.0 160.0 336.0 157.5 C336.0 155.0 337.3 147.6 337.0 145.5 C336.8 143.4 335.6 144.8 334.5 145.0 C333.4 145.3 332.5 146.5 330.5 147.0 C328.5 147.5 325.3 145.4 322.5 148.0 C319.8 150.6 316.8 158.5 314.0 162.5 C311.2 166.5 308.4 169.6 305.5 172.0 C302.6 174.4 299.3 176.2 296.5 177.0 C293.7 177.8 290.5 177.3 288.5 177.0 C286.5 176.7 285.8 176.1 284.5 175.0 C283.3 173.9 281.8 171.8 281.0 170.5 C280.3 169.3 280.0 169.2 280.0 167.5 C280.0 165.8 280.3 162.5 281.0 160.5 C281.7 158.5 282.3 157.4 284.0 155.5 C285.8 153.6 287.3 151.2 291.5 149.0 C295.7 146.8 305.8 144.6 309.0 142.5 C312.3 140.4 310.7 139.0 311.0 136.5 C311.3 134.0 311.6 129.6 311.0 127.5 C310.4 125.4 308.4 124.6 307.5 124.0 C306.6 123.4 306.8 123.5 305.5 124.0 C304.2 124.5 302.8 123.9 299.5 127.0 C296.3 130.1 289.3 137.8 286.0 142.5 C282.8 147.3 281.3 151.0 280.0 155.5 C278.7 160.0 278.8 166.8 278.0 169.5 C277.3 172.3 276.8 171.6 275.5 172.0 C274.3 172.4 272.1 172.8 270.5 172.0 C268.9 171.3 266.9 168.8 266.0 167.5 C265.1 166.3 265.1 167.8 265.0 164.5 C264.9 161.3 267.8 148.6 265.5 148.0 C263.3 147.4 255.8 157.7 251.5 161.0 C247.2 164.3 243.0 166.7 239.5 168.0 C236.0 169.3 232.8 169.2 230.5 169.0 C228.2 168.8 227.3 168.4 225.5 167.0 C223.8 165.6 221.1 163.9 220.0 160.5 C218.9 157.1 217.8 152.7 219.0 146.5 C220.2 140.3 224.6 128.4 227.0 123.5 C229.4 118.6 231.4 118.1 233.5 117.0 C235.6 115.9 237.9 116.4 239.5 117.0 C241.1 117.6 242.4 119.1 243.0 120.5 C243.6 121.9 244.2 122.5 243.0 125.5 C241.8 128.5 237.7 134.7 236.0 138.5 C234.3 142.3 233.5 145.7 233.0 148.5 C232.5 151.3 232.6 153.9 233.0 155.5 C233.4 157.1 234.3 157.6 235.5 158.0 C236.8 158.4 238.3 158.8 240.5 158.0 C242.7 157.2 243.9 157.1 248.5 153.0 C253.1 148.9 263.3 142.4 268.0 133.5 C272.8 124.6 273.2 111.7 277.0 99.5 C280.8 87.3 286.8 70.7 291.0 60.5 C295.2 50.3 299.0 43.8 302.0 38.5 C305.0 33.2 306.4 31.4 309.0 28.5 C311.6 25.6 315.2 22.5 317.5 21.0 C319.8 19.5 321.2 19.7 323.0 19.5 Z M325.5 32.0 C324.7 31.3 322.4 33.9 321.0 35.5 C319.6 37.1 319.5 36.8 317.0 41.5 C314.5 46.2 309.3 56.2 306.0 63.5 C302.7 70.8 299.0 80.3 297.0 85.5 C295.0 90.7 294.4 92.6 294.0 94.5 C293.6 96.4 292.5 99.3 294.5 97.0 C296.5 94.7 301.6 87.8 306.0 80.5 C310.4 73.3 317.7 60.3 321.0 53.5 C324.3 46.7 325.3 43.1 326.0 39.5 C326.8 35.9 326.3 32.7 325.5 32.0 Z M241.0 91.5 C242.8 90.9 245.7 90.3 247.5 91.0 C249.3 91.7 251.4 93.4 252.0 95.5 C252.6 97.6 252.1 101.4 251.0 103.5 C249.9 105.6 247.6 107.4 245.5 108.0 C243.4 108.6 240.3 108.3 238.5 107.0 C236.8 105.8 235.3 102.6 235.0 100.5 C234.8 98.4 236.0 96.0 237.0 94.5 C238.0 93.0 239.3 92.1 241.0 91.5 Z M303.5 152.0 C301.8 152.6 296.9 154.4 294.5 156.0 C292.1 157.6 290.1 159.9 289.0 161.5 C287.9 163.1 287.8 164.4 288.0 165.5 C288.3 166.6 289.8 167.6 290.5 168.0 C291.3 168.4 291.1 168.9 292.5 168.0 C293.9 167.1 296.9 165.1 299.0 162.5 C301.1 159.9 304.3 154.3 305.0 152.5 C305.8 150.8 305.3 151.4 303.5 152.0 Z';
 
 export function Signature({
   text = 'Siba',
   color = 'var(--text-primary, currentColor)',
-  duration = 1.25,
+  duration = 2.6,
   delay = 0,
-  strokeWidth = 2.2,
+  strokeWidth = 1.8,
   inkMode = 'calligraphy',
   size = 'lg',
   inView = true,
@@ -40,21 +48,11 @@ export function Signature({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hasEntered, setHasEntered] = useState(false);
   const [localReplay, setLocalReplay] = useState(0);
-  const rawId = useId().replace(/:/g, '');
-  const maskId = `signature-reveal-${rawId}`;
 
+  const isCustomSiba = text.trim().toLowerCase() === 'siba';
   const layout = useMemo(() => layoutSignatureText(text), [text]);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      setHasEntered(true);
-      return;
-    }
-
     if (!inView) return;
     const node = containerRef.current;
     if (!node) return;
@@ -70,7 +68,7 @@ export function Signature({
           }
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.35 }
     );
 
     observer.observe(node);
@@ -78,13 +76,99 @@ export function Signature({
   }, [inView, once]);
 
   const active = inView ? hasEntered : true;
-  const stagger = Math.min(0.14, 0.85 / Math.max(1, layout.glyphs.length));
+  const fillDuration = Math.max(0.8, duration * 0.35);
+  const fillDelayBase = delay + Math.max(0.4, duration * 0.8);
 
   const handleReplay = () => {
     setHasEntered(false);
     requestAnimationFrame(() => {
       setLocalReplay((n) => n + 1);
       setHasEntered(true);
+    });
+  };
+
+  const renderPaths = () => {
+    if (isCustomSiba) {
+      const sibaPaths = [
+        { d: CUSTOM_SIBA_S_PATH, strokeDelay: delay, fillDelay: fillDelayBase },
+        { d: CUSTOM_SIBA_IBA_PATH, strokeDelay: delay + 0.45, fillDelay: fillDelayBase + 0.35 },
+      ];
+
+      return sibaPaths.map((p, i) => (
+        <path
+          key={i}
+          d={p.d}
+          pathLength={1}
+          stroke={color}
+          strokeWidth={strokeWidth}
+          vectorEffect="non-scaling-stroke"
+          fill={inkMode === 'calligraphy' ? color : 'none'}
+          fillRule="evenodd"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={
+            !active
+              ? 'signature-hidden'
+              : inkMode === 'calligraphy'
+              ? 'signature-stroke-fill'
+              : 'signature-stroke'
+          }
+          style={
+            active
+              ? inkMode === 'calligraphy'
+                ? {
+                    animationDuration: `${duration}s, ${fillDuration}s`,
+                    animationDelay: `${p.strokeDelay}s, ${p.fillDelay}s`,
+                  }
+                : {
+                    animationDuration: `${duration}s`,
+                    animationDelay: `${p.strokeDelay}s`,
+                  }
+              : undefined
+          }
+        />
+      ));
+    }
+
+    const stagger = Math.min(0.22, 0.5 / Math.max(1, layout.glyphs.length));
+    return layout.glyphs.map((g, i) => {
+      const strokeDelay = delay + i * stagger;
+      const fillDelay = fillDelayBase + i * (stagger * 0.6);
+
+      return (
+        <g key={i} transform={`translate(${g.x.toFixed(1)}, ${g.y.toFixed(1)})`}>
+          <path
+            d={g.d}
+            pathLength={1}
+            stroke={color}
+            strokeWidth={strokeWidth}
+            vectorEffect="non-scaling-stroke"
+            fill={inkMode === 'calligraphy' ? color : 'none'}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={
+              !active
+                ? 'signature-hidden'
+                : inkMode === 'calligraphy'
+                ? 'signature-stroke-fill'
+                : 'signature-stroke'
+            }
+            style={
+              active
+                ? inkMode === 'calligraphy'
+                  ? {
+                      animationDuration: `${duration}s, ${fillDuration}s`,
+                      animationDelay: `${strokeDelay}s, ${fillDelay}s`,
+                    }
+                  : {
+                      animationDuration: `${duration}s`,
+                      animationDelay: `${strokeDelay}s`,
+                    }
+                : undefined
+            }
+          />
+        </g>
+      );
     });
   };
 
@@ -98,84 +182,13 @@ export function Signature({
       <div className="compose-signature-stage">
         <svg
           key={`${text}-${inkMode}-${replayKey}-${localReplay}`}
-          viewBox={layout.viewBox}
+          viewBox={isCustomSiba ? CUSTOM_SIBA_VIEWBOX : layout.viewBox}
           fill="none"
           aria-hidden="true"
           className="compose-signature-svg"
           style={{ height: SIZE_HEIGHTS[size], width: 'auto', maxWidth: '100%' }}
         >
-          {inkMode === 'calligraphy' && (
-            <defs>
-              <mask
-                id={maskId}
-                maskUnits="userSpaceOnUse"
-                x={0}
-                y={0}
-                width={layout.width}
-                height={layout.height}
-              >
-                {layout.glyphs.map((g, i) => (
-                  <g key={i} transform={`translate(${g.x.toFixed(1)}, ${g.y.toFixed(1)})`}>
-                    <path
-                      d={g.d}
-                      pathLength={1}
-                      stroke="white"
-                      strokeWidth={22}
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className={active ? 'signature-stroke' : 'signature-hidden'}
-                      style={
-                        active
-                          ? {
-                              animationDuration: `${duration}s`,
-                              animationDelay: `${delay + i * stagger}s`,
-                            }
-                          : undefined
-                      }
-                    />
-                  </g>
-                ))}
-              </mask>
-            </defs>
-          )}
-
-          {/* Delicate nib outline pass */}
-          {layout.glyphs.map((g, i) => (
-            <g key={i} transform={`translate(${g.x.toFixed(1)}, ${g.y.toFixed(1)})`}>
-              <path
-                d={g.d}
-                pathLength={1}
-                stroke={color}
-                strokeWidth={strokeWidth}
-                strokeOpacity={inkMode === 'outline' ? 1 : 0.35}
-                vectorEffect="non-scaling-stroke"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={active ? 'signature-stroke' : 'signature-hidden'}
-                style={
-                  active
-                    ? {
-                        animationDuration: `${duration}s`,
-                        animationDelay: `${delay + i * stagger}s`,
-                      }
-                    : undefined
-                }
-              />
-            </g>
-          ))}
-
-          {/* Masked calligraphy ink fill pass */}
-          {inkMode === 'calligraphy' && (
-            <g mask={`url(#${maskId})`}>
-              {layout.glyphs.map((g, i) => (
-                <g key={i} transform={`translate(${g.x.toFixed(1)}, ${g.y.toFixed(1)})`}>
-                  <path d={g.d} fill={color} />
-                </g>
-              ))}
-            </g>
-          )}
+          {renderPaths()}
         </svg>
 
         <button

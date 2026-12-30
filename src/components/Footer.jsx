@@ -16,9 +16,9 @@ export default function Footer() {
             <Signature
               text="Siba"
               inkMode="calligraphy"
-              duration={1.25}
-              strokeWidth={2.2}
-              size="lg"
+              duration={2.6}
+              strokeWidth={0.8}
+              size="sm"
               inView
               once
             />
