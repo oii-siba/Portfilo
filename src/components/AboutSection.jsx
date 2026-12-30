@@ -9,12 +9,12 @@ import {
   Sparkles,
   Github,
   Linkedin,
-  Twitter,
   Instagram,
   Facebook,
 } from 'lucide-react';
 import { PERSONAL_INFO, ABOUT_STATS } from '../data/portfolioData';
 import GooeyLinkPreview from './GooeyLinkPreview';
+import XLogo from './XLogo';
 
 function StatIcon({ type }) {
   switch (type) {
@@ -131,13 +131,13 @@ export default function AboutSection({
               <GooeyLinkPreview
                 href={PERSONAL_INFO.socials.twitter}
                 platform="twitter"
-                label="Twitter"
+                label="X"
                 handle="@Siba0798"
                 description="Build-in-public updates & dev notes."
                 className="about-findme-pill"
               >
-                <Twitter size={14} strokeWidth={2.2} />
-                <span>Twitter</span>
+                <XLogo size={13} />
+                <span>X</span>
               </GooeyLinkPreview>
 
               <GooeyLinkPreview

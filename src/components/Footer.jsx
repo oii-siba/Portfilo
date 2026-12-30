@@ -1,9 +1,10 @@
 import React from 'react';
-import { Mail, Github, Linkedin, Twitter, Instagram, Facebook, Heart } from 'lucide-react';
+import { Mail, Github, Linkedin, Instagram, Facebook, Heart } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import Signature from './Signature';
 import BotanicalFooterGarden from './BotanicalFooterGarden';
 import GooeyLinkPreview from './GooeyLinkPreview';
+import XLogo from './XLogo';
 
 export default function Footer() {
   return (
@@ -42,14 +43,14 @@ export default function Footer() {
               <GooeyLinkPreview
                 href={PERSONAL_INFO.socials.twitter}
                 platform="twitter"
-                label="X / Twitter"
+                label="X"
                 handle="@Siba0798"
                 description="Short updates on UI, frontend engineering & builds."
                 accentColor="#FF873D"
                 className="footer-social-pill"
-                ariaLabel="X / Twitter"
+                ariaLabel="X"
               >
-                <Twitter size={18} strokeWidth={2} />
+                <XLogo size={16} />
               </GooeyLinkPreview>
 
               <GooeyLinkPreview

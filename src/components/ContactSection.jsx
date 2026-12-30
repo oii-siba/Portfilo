@@ -10,13 +10,13 @@ import {
   Calendar,
   Github,
   Linkedin,
-  Twitter,
   Instagram,
   Facebook,
   Clock,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import GooeyLinkPreview from './GooeyLinkPreview';
+import XLogo from './XLogo';
 
 export default function ContactSection({ onOpenContact, onOpenBookCall }) {
   const [copied, setCopied] = useState(false);
@@ -152,14 +152,14 @@ export default function ContactSection({ onOpenContact, onOpenBookCall }) {
             <GooeyLinkPreview
               href={PERSONAL_INFO.socials.twitter}
               platform="twitter"
-              label="X / Twitter"
+              label="X"
               handle="@Siba0798"
               description="Build-in-public updates, UI thoughts & dev notes."
               accentColor="#FF873D"
               className="social-circle-btn"
-              ariaLabel="Twitter / X"
+              ariaLabel="X"
             >
-              <Twitter size={17} strokeWidth={2.1} />
+              <XLogo size={16} />
             </GooeyLinkPreview>
 
             <GooeyLinkPreview
