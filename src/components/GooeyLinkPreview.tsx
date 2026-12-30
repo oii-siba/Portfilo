@@ -86,6 +86,7 @@ export default function GooeyLinkPreview({
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
   const [shiftX, setShiftX] = useState(0);
+  const [placeBelow, setPlaceBelow] = useState(false);
 
   const handleOpen = useCallback(() => {
     if (closeTimer.current !== null) {
@@ -100,6 +101,7 @@ export default function GooeyLinkPreview({
       const idealLeft = rect.left + rect.width / 2 - cardW / 2;
       const clampedLeft = Math.min(Math.max(idealLeft, margin), vw - cardW - margin);
       setShiftX(Math.round(clampedLeft - idealLeft));
+      setPlaceBelow(rect.top < 250);
     }
     setHasHoveredOnce(true);
     setOpen(true);
@@ -194,7 +196,7 @@ export default function GooeyLinkPreview({
       {/* Gooey Silhouette Layer */}
       {(open || gooey) && (
         <div
-          className="glp-goo-stage"
+          className={`glp-goo-stage ${placeBelow ? 'is-below' : ''}`}
           style={{
             marginLeft: `${shiftX}px`,
             ...(gooey ? { filter: `url(#${filterId})` } : {}),
@@ -210,7 +212,7 @@ export default function GooeyLinkPreview({
         href={href}
         target={external ? '_blank' : undefined}
         rel={external ? 'noopener noreferrer' : undefined}
-        className={`glp-preview-card ${open ? 'is-open' : ''}`}
+        className={`glp-preview-card ${open ? 'is-open' : ''} ${placeBelow ? 'is-below' : ''}`}
         style={{ marginLeft: `${shiftX}px` }}
         role="tooltip"
         aria-hidden={!open}

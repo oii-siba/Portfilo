@@ -4498,7 +4498,7 @@ h3,
   position: absolute;
   bottom: calc(100% + 10px);
   left: 50%;
-  z-index: 40;
+  z-index: 1100;
   width: 214px;
   padding: 11px 13px;
   background-color: var(--card-bg);
@@ -4513,9 +4513,20 @@ h3,
     transform 420ms cubic-bezier(0.34, 1.42, 0.64, 1);
 }
 
+.glp-preview-card.is-below {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform: translateX(-50%) translateY(-8px) scale(0.86);
+}
+
 .glp-preview-card.is-open {
   opacity: 1;
   transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.glp-goo-stage.is-below {
+  bottom: auto;
+  top: calc(100% + 10px);
 }
 
 .glp-card-top {
