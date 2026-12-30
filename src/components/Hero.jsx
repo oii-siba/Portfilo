@@ -120,17 +120,20 @@ export default function Hero({ onOpenContact }) {
                 />
               </div>
               <p className="presence-subtext">
-                {presence.online
-                  ? 'Active on laptop'
-                  : formatLastOnline(presence.lastSeen)}{' '}
-                ·{' '}
-                <button
-                  type="button"
-                  className="presence-msg-link"
-                  onClick={onOpenContact}
-                >
-                  Leave a message
-                </button>
+                {presence.online ? (
+                  'Active on laptop · Available for projects'
+                ) : (
+                  <>
+                    {formatLastOnline(presence.lastSeen)} ·{' '}
+                    <button
+                      type="button"
+                      className="presence-msg-link"
+                      onClick={onOpenContact}
+                    >
+                      Leave a message
+                    </button>
+                  </>
+                )}
               </p>
             </div>
           </div>
