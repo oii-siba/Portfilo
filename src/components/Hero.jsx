@@ -1,8 +1,52 @@
-import React from 'react';
-import { ArrowRight, Mail, Sparkles } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Mail, Monitor, Moon, Sparkles } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
+function formatLastOnline(lastSeenMs) {
+  if (!lastSeenMs) return 'Offline';
+  const diffSec = Math.max(0, Math.floor((Date.now() - lastSeenMs) / 1000));
+  if (diffSec < 60) return 'Last online just now';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `Last online ${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `Last online ${diffHr}h ago`;
+  const diffDay = Math.floor(diffHr / 24);
+  return `Last online ${diffDay}d ago`;
+}
+
 export default function Hero({ onOpenContact }) {
+  const [presence, setPresence] = useState({
+    online: false,
+    lastSeen: null,
+  });
+
+  useEffect(() => {
+    let active = true;
+
+    const fetchPresence = async () => {
+      try {
+        const res = await fetch('/api/presence', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && data && typeof data.online === 'boolean') {
+          setPresence({
+            online: data.online,
+            lastSeen: data.lastSeen || null,
+          });
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+
+    fetchPresence();
+    const timer = window.setInterval(fetchPresence, 60_000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, []);
+
   const scrollToProjects = () => {
     const el = document.getElementById('projects');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -46,6 +90,41 @@ export default function Hero({ onOpenContact }) {
             <span>Real-Time AI</span>
             <span className="hero-tag-dot" aria-hidden="true" />
             <span>UI Systems</span>
+          </div>
+
+          <div className="presence-status-card" aria-live="polite">
+            <div className={`presence-icon-box ${presence.online ? 'is-online' : ''}`}>
+              {presence.online ? (
+                <Monitor size={15} strokeWidth={1.9} />
+              ) : (
+                <Moon size={15} strokeWidth={1.8} />
+              )}
+            </div>
+
+            <div className="presence-meta">
+              <div className="presence-title-row">
+                <span className="presence-title">
+                  {presence.online ? 'Online' : 'Offline'}
+                </span>
+                <span
+                  className={`presence-dot ${presence.online ? 'is-online' : 'is-offline'}`}
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="presence-subtext">
+                {presence.online
+                  ? 'Active on laptop'
+                  : formatLastOnline(presence.lastSeen)}{' '}
+                ·{' '}
+                <button
+                  type="button"
+                  className="presence-msg-link"
+                  onClick={onOpenContact}
+                >
+                  Leave a message
+                </button>
+              </p>
+            </div>
           </div>
         </div>
 
