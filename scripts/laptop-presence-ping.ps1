@@ -31,18 +31,21 @@ if (-not $createdNew) {
 }
 
 try {
-  Add-Type -AssemblyName Microsoft.Win32
-  Register-ObjectEvent -InputObject ([Microsoft.Win32.SystemEvents]) -EventName PowerModeChanged -Action {
-    if ($EventArgs.Mode -eq [Microsoft.Win32.PowerModes]::Suspend) {
-      Send-PresencePing -Offline:$true
-    } elseif ($EventArgs.Mode -eq [Microsoft.Win32.PowerModes]::Resume) {
-      Send-PresencePing -Offline:$false
-    }
-  } | Out-Null
+  try {
+    Register-ObjectEvent -InputObject ([Microsoft.Win32.SystemEvents]) -EventName PowerModeChanged -Action {
+      if ($EventArgs.Mode -eq [Microsoft.Win32.PowerModes]::Suspend) {
+        Send-PresencePing -Offline:$true
+      } elseif ($EventArgs.Mode -eq [Microsoft.Win32.PowerModes]::Resume) {
+        Send-PresencePing -Offline:$false
+      }
+    } | Out-Null
 
-  Register-ObjectEvent -InputObject ([Microsoft.Win32.SystemEvents]) -EventName SessionEnding -Action {
-    Send-PresencePing -Offline:$true
-  } | Out-Null
+    Register-ObjectEvent -InputObject ([Microsoft.Win32.SystemEvents]) -EventName SessionEnding -Action {
+      Send-PresencePing -Offline:$true
+    } | Out-Null
+  } catch {
+    # Continue polling even if system event hooks are unavailable
+  }
 
   Send-PresencePing -Offline:$false
   while ($true) {
