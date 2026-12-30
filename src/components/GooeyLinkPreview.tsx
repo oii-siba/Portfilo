@@ -124,11 +124,19 @@ export default function GooeyLinkPreview({
   }, [open, handleClose]);
 
   const isWebUrl = href.startsWith('http://') || href.startsWith('https://');
-  const allowsScreenshot = platform === 'github' || !platform;
-  const screenshotUrl =
-    isWebUrl && allowsScreenshot
-      ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(href)}?w=640`
-      : null;
+  const localPreviewMap: Partial<Record<PreviewPlatform, string>> = {
+    instagram: '/images/preview-instagram.jpg',
+    facebook: '/images/preview-facebook.jpg',
+    linkedin: '/images/preview-linkedin.jpg',
+    twitter: '/images/preview-twitter.jpg',
+  };
+  const localScreenshot = platform ? localPreviewMap[platform] : undefined;
+  const allowsRemoteScreenshot = platform === 'github' || !platform;
+  const screenshotUrl = localScreenshot
+    ? localScreenshot
+    : isWebUrl && allowsRemoteScreenshot
+    ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(href)}?w=640`
+    : null;
 
   const domain = getDomain(href, platform);
   const shortUrl = getShortUrl(href, platform);
