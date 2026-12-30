@@ -24,6 +24,7 @@ export default function Hero({ onOpenContact }) {
     let active = true;
 
     const fetchPresence = async () => {
+      if (document.visibilityState === 'hidden') return;
       try {
         const res = await fetch('/api/presence', { cache: 'no-store' });
         if (!res.ok) return;
@@ -40,10 +41,17 @@ export default function Hero({ onOpenContact }) {
     };
 
     fetchPresence();
-    const timer = window.setInterval(fetchPresence, 60_000);
+    const timer = window.setInterval(fetchPresence, 3_000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') fetchPresence();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', fetchPresence);
     return () => {
       active = false;
       window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', fetchPresence);
     };
   }, []);
 

@@ -1,5 +1,5 @@
-const PRESENCE_KEY = 'siba_laptop_last_seen';
-const ONLINE_THRESHOLD_MS = 3 * 60 * 1000; // 3 minutes
+const PRESENCE_KEY = 'siba_laptop_presence';
+const ONLINE_THRESHOLD_MS = 25 * 1000; // 25 seconds
 
 function getRedisConfig() {
   const url =
@@ -37,6 +37,26 @@ async function redisSet(url, token, key, value) {
   return res.json();
 }
 
+function parsePresence(raw) {
+  if (!raw) return { lastSeen: null, forceOffline: false };
+  try {
+    const parsed = JSON.parse(raw);
+    if (typeof parsed === 'number') {
+      return { lastSeen: parsed, forceOffline: false };
+    }
+    return {
+      lastSeen: Number(parsed.lastSeen) || null,
+      forceOffline: Boolean(parsed.forceOffline),
+    };
+  } catch {
+    const num = Number(raw);
+    return {
+      lastSeen: Number.isFinite(num) && num > 0 ? num : null,
+      forceOffline: false,
+    };
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
 
@@ -71,8 +91,16 @@ export default async function handler(req, res) {
 
     try {
       const now = Date.now();
-      await redisSet(url, token, PRESENCE_KEY, now);
-      return res.status(200).json({ ok: true, online: true, lastSeen: now });
+      const forceOffline = Boolean(
+        typeof req.body === 'object' && req.body && req.body.offline
+      );
+      const payload = JSON.stringify({ lastSeen: now, forceOffline });
+      await redisSet(url, token, PRESENCE_KEY, payload);
+      return res.status(200).json({
+        ok: true,
+        online: !forceOffline,
+        lastSeen: now,
+      });
     } catch (err) {
       return res.status(500).json({ ok: false, error: err.message });
     }
@@ -80,9 +108,10 @@ export default async function handler(req, res) {
 
   try {
     const raw = await redisGet(url, token, PRESENCE_KEY);
-    const lastSeen = raw ? Number(raw) : null;
+    const { lastSeen, forceOffline } = parsePresence(raw);
     const isValid = Number.isFinite(lastSeen) && lastSeen > 0;
-    const online = isValid && Date.now() - lastSeen < ONLINE_THRESHOLD_MS;
+    const online =
+      !forceOffline && isValid && Date.now() - lastSeen < ONLINE_THRESHOLD_MS;
 
     return res.status(200).json({
       configured: true,
