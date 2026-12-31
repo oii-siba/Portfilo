@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -265,18 +266,22 @@ export default function ProjectDetailView({
       </div>
 
       {/* Floating Section Indicator Pill */}
-      <div className="pd-floating-pill" aria-hidden="true">
-        <span className="pd-floating-dot" />
-        <span className="pd-floating-label">{activePart}</span>
-        <span
-          className="pd-floating-ring"
-          style={{
-            background: `conic-gradient(#ffffff ${scrollPct * 3.6}deg, rgba(255,255,255,0.2) 0deg)`,
-          }}
-        >
-          <span className="pd-floating-ring-inner" />
-        </span>
-      </div>
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <div className="pd-floating-pill" aria-hidden="true">
+            <span className="pd-floating-dot" />
+            <span className="pd-floating-label">{activePart}</span>
+            <span
+              className="pd-floating-ring"
+              style={{
+                background: `conic-gradient(#ffffff ${scrollPct * 3.6}deg, rgba(255,255,255,0.2) 0deg)`,
+              }}
+            >
+              <span className="pd-floating-ring-inner" />
+            </span>
+          </div>,
+          document.body
+        )}
     </article>
   );
 }
