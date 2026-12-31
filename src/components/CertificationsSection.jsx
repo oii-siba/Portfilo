@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
 
-function CertBrandLogo({ badgeCode }) {
+export function CertBrandLogo({ badgeCode }) {
   if (badgeCode === 'OR') {
     return (
       <span
@@ -99,14 +98,13 @@ function CertBrandLogo({ badgeCode }) {
   );
 }
 
-export default function CertificationsSection() {
+export default function CertificationsSection({ onSelectCertificate }) {
   const [hoveredCert, setHoveredCert] = useState(null);
-  const [activeCertModal, setActiveCertModal] = useState(null);
 
   const handleCertClick = (e, cert) => {
-    if (cert.previewImages && cert.previewImages.length > 0) {
+    if (onSelectCertificate) {
       e.preventDefault();
-      setActiveCertModal(cert);
+      onSelectCertificate(cert);
     }
   };
 
@@ -172,49 +170,6 @@ export default function CertificationsSection() {
           ))}
         </div>
       </div>
-
-      {activeCertModal && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeCertModal.title}
-          onClick={() => setActiveCertModal(null)}
-        >
-          <div
-            className="modal-card cert-modal-card"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="modal-header">
-              <div>
-                <h3 className="modal-title">{activeCertModal.title}</h3>
-                <p className="cert-modal-subtitle">
-                  {activeCertModal.issuer} · {activeCertModal.date} · ID: {activeCertModal.credentialId}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="modal-close-btn"
-                onClick={() => setActiveCertModal(null)}
-                aria-label="Close certificate preview"
-              >
-                <X size={18} strokeWidth={2.3} />
-              </button>
-            </div>
-
-            <div className="cert-modal-gallery">
-              {activeCertModal.previewImages.map((imgSrc, idx) => (
-                <img
-                  key={imgSrc}
-                  src={imgSrc}
-                  alt={`${activeCertModal.title} — Page ${idx + 1}`}
-                  className="cert-modal-img"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
