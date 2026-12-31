@@ -1,9 +1,17 @@
 import React, { useState } from 'react';
-import { Award, ExternalLink } from 'lucide-react';
+import { Award, ExternalLink, X } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
 
 export default function CertificationsSection() {
   const [hoveredCert, setHoveredCert] = useState(null);
+  const [activeCertModal, setActiveCertModal] = useState(null);
+
+  const handleCertClick = (e, cert) => {
+    if (cert.previewImages && cert.previewImages.length > 0) {
+      e.preventDefault();
+      setActiveCertModal(cert);
+    }
+  };
 
   return (
     <section id="certifications" className="reveal-section">
@@ -12,7 +20,7 @@ export default function CertificationsSection() {
           <div className="section-title-cluster">
             <span className="section-badge">Certifications</span>
             <p className="section-lead-note">
-              Hover to preview credentials, or click to verify (editable placeholders).
+              Hover to preview credentials, or click to view the full certificate.
             </p>
           </div>
           <Award size={20} strokeWidth={2.2} className="certs-header-icon" aria-hidden="true" />
@@ -31,6 +39,7 @@ export default function CertificationsSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cert-row-card"
+                onClick={(e) => handleCertClick(e, cert)}
               >
                 <div className="cert-left">
                   <span
@@ -42,14 +51,16 @@ export default function CertificationsSection() {
                   </span>
                   <div className="cert-text">
                     <h3 className="cert-title">{cert.title}</h3>
-                    <span className="cert-meta-mobile">{cert.issuer} · {cert.date}</span>
+                    <span className="cert-meta-mobile">
+                      {cert.issuer} · {cert.date}
+                    </span>
                   </div>
                 </div>
 
                 <div className="cert-right">
                   <span className="cert-issuer">{cert.issuer}</span>
                   <span className="cert-verify-pill">
-                    <span>Verify</span>
+                    <span>View</span>
                     <ExternalLink size={13} strokeWidth={2.2} />
                   </span>
                 </div>
@@ -68,6 +79,49 @@ export default function CertificationsSection() {
           ))}
         </div>
       </div>
+
+      {activeCertModal && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeCertModal.title}
+          onClick={() => setActiveCertModal(null)}
+        >
+          <div
+            className="modal-card cert-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-header">
+              <div>
+                <h3 className="modal-title">{activeCertModal.title}</h3>
+                <p className="cert-modal-subtitle">
+                  {activeCertModal.issuer} · {activeCertModal.date} · ID: {activeCertModal.credentialId}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={() => setActiveCertModal(null)}
+                aria-label="Close certificate preview"
+              >
+                <X size={18} strokeWidth={2.3} />
+              </button>
+            </div>
+
+            <div className="cert-modal-gallery">
+              {activeCertModal.previewImages.map((imgSrc, idx) => (
+                <img
+                  key={imgSrc}
+                  src={imgSrc}
+                  alt={`${activeCertModal.title} — Page ${idx + 1}`}
+                  className="cert-modal-img"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -2718,6 +2718,34 @@ h3,
   margin-bottom: 4px;
 }
 
+.cert-modal-card {
+  max-width: 860px;
+  width: min(94vw, 860px);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.cert-modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.cert-modal-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.cert-modal-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+}
+
 /* 06. Categorized Tech Stack */
 .tech-stack-section-card {
   padding: 24px 28px 28px;
