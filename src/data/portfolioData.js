@@ -229,6 +229,7 @@ export const CERTIFICATIONS = [
     badgeCode: 'OR',
     credentialId: '103524990OCI26DCFA',
     verifyUrl: '/certificates/oracle-ai-database-foundations.pdf',
+    previewImages: ['/certificates/oracle-ai-database-foundations.jpg'],
     previewSummary:
       'Recognized by Oracle Corporation as an Oracle AI Database Certified Foundations Associate (valid until November 01, 2028).',
   },
@@ -270,6 +271,7 @@ export const CERTIFICATIONS = [
     badgeCode: 'FK',
     credentialId: 'REG975374',
     verifyUrl: '/certificates/flipkart-scoa-deo.pdf',
+    previewImages: ['/certificates/flipkart-scoa-deo.jpg'],
     previewSummary:
       'Successfully passed the Flipkart Supply Chain Operations Academy (SCOA) pre-assessment exam with exemplary performance.',
   },
@@ -282,6 +284,7 @@ export const CERTIFICATIONS = [
     badgeCode: 'MLH',
     credentialId: 'HMX-FDM3-X91X',
     verifyUrl: '/certificates/hackmatrix-26-appreciation.pdf',
+    previewImages: ['/certificates/hackmatrix-26-appreciation.jpg'],
     previewSummary:
       "Participated in HackMatrix '26 (Team Binary Beats) organized by Major League Hacking (MLH) in association with ACM at Adamas University.",
   },
