@@ -30,6 +30,16 @@ import OnekoCompanion from './components/OnekoCompanion';
 import Modal from './components/Modal';
 import { PERSONAL_INFO, EXPERIENCE_DATA, PROJECTS, CERTIFICATIONS } from './data/portfolioData';
 
+const SECTION_LABELS = {
+  home: 'Home',
+  about: 'About',
+  experience: 'Experience',
+  projects: 'Projects',
+  certifications: 'Certifications',
+  skills: 'Tech Stack',
+  contact: 'Contact',
+};
+
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
@@ -43,6 +53,7 @@ export default function App() {
 
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
+  const [homeScrollPct, setHomeScrollPct] = useState(0);
 
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [expModalOpen, setExpModalOpen] = useState(false);
@@ -102,6 +113,30 @@ export default function App() {
     return () => {
       navObserver.disconnect();
       revealObserver.disconnect();
+    };
+  }, [selectedProject, selectedCertificate]);
+
+  useEffect(() => {
+    if (selectedProject || selectedCertificate) return undefined;
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
+      const max = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      setHomeScrollPct(Math.min(100, Math.round((window.scrollY / max) * 100)));
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateScroll);
+    };
+    updateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, [selectedProject, selectedCertificate]);
 
@@ -424,6 +459,23 @@ export default function App() {
 
       <MusicPlayer soundEnabled={soundEnabled} />
       <OnekoCompanion />
+
+      {!selectedProject && !selectedCertificate && (
+        <div className="pd-floating-pill" aria-hidden="true">
+          <span className="pd-floating-dot" />
+          <span className="pd-floating-label">
+            {SECTION_LABELS[activeSection] || 'Home'}
+          </span>
+          <span
+            className="pd-floating-ring"
+            style={{
+              background: `conic-gradient(#ffffff ${homeScrollPct * 3.6}deg, rgba(255,255,255,0.2) 0deg)`,
+            }}
+          >
+            <span className="pd-floating-ring-inner" />
+          </span>
+        </div>
+      )}
 
       {/* About Me Modal */}
       <Modal
