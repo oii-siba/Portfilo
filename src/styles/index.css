@@ -5290,28 +5290,15 @@ h3,
   }
 }
 
-/* Organic Ink-Wipe Theme Transition */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 9999;
-}
-
-.ink-wave-canvas {
+/* Liquid Ink Diffusion Theme Transition */
+.ink-diffusion-overlay {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   z-index: 10000;
   pointer-events: none;
+  will-change: opacity;
 }
 
 .ink-droplets-burst {

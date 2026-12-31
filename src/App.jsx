@@ -28,6 +28,7 @@ import FloatingControls from './components/FloatingControls';
 import MusicPlayer from './components/MusicPlayer';
 import OnekoCompanion from './components/OnekoCompanion';
 import Modal from './components/Modal';
+import { runLiquidInkTransition } from './lib/inkTransition';
 import { PERSONAL_INFO, EXPERIENCE_DATA, PROJECTS, CERTIFICATIONS } from './data/portfolioData';
 
 const SECTION_LABELS = {
@@ -186,149 +187,29 @@ export default function App() {
     return () => document.removeEventListener('pointerdown', handleGlobalTap);
   }, [soundEnabled, playClickTone]);
 
+  const inkTransitioningRef = useRef(false);
+
   const toggleTheme = (event) => {
+    if (inkTransitioningRef.current) return;
     const nextTheme = theme === 'light' ? 'dark' : 'light';
     const rect = event?.currentTarget?.getBoundingClientRect?.();
     const x = rect ? rect.left + rect.width / 2 : event?.clientX ?? window.innerWidth - 36;
     const y = rect ? rect.top + rect.height / 2 : event?.clientY ?? 32;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
 
-    // Synchronized fullscreen canvas drawing organic ink-bleed lobes & droplets along the expanding edge
-    const runInkWaveCanvas = (durationMs) => {
-      const canvas = document.createElement('canvas');
-      canvas.className = 'ink-wave-canvas';
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      canvas.width = vw * dpr;
-      canvas.height = vh * dpr;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      ctx.scale(dpr, dpr);
-      document.body.appendChild(canvas);
-
-      const inkColor = nextTheme === 'dark' ? '#121212' : '#F1F1EF';
-      const edgeRimColor = nextTheme === 'dark' ? '#09090b' : '#111111';
-      const startTime = performance.now();
-      const lobes = 44;
-      const lobeSeeds = Array.from({ length: lobes }, (_, i) => ({
-        amp: 0.08 + ((i * 37) % 19) * 0.011,
-        phase: (i * 1.7) % (Math.PI * 2),
-      }));
-      const drops = Array.from({ length: 24 }, (_, i) => ({
-        angle: (i / 24) * Math.PI * 2 + ((i * 13) % 7) * 0.06,
-        offset: 10 + ((i * 29) % 52),
-        size: 3 + ((i * 17) % 8),
-        speedMul: 0.92 + ((i * 11) % 5) * 0.05,
-      }));
-
-      const easeOut = (t) => 1 - Math.pow(1 - t, 2.4);
-
-      const draw = (now) => {
-        const raw = Math.min(1, (now - startTime) / durationMs);
-        const p = easeOut(raw);
-        const r = p * endRadius;
-
-        ctx.clearRect(0, 0, vw, vh);
-
-        // Draw organic ink-bleed ring right around the expanding theme edge
-        if (r > 2) {
-          ctx.save();
-          ctx.beginPath();
-          for (let i = 0; i <= lobes; i++) {
-            const idx = i % lobes;
-            const angle = (idx / lobes) * Math.PI * 2;
-            const seed = lobeSeeds[idx];
-            const wobble =
-              Math.sin(angle * 5 + raw * 4 + seed.phase) * r * seed.amp * 0.55 +
-              Math.cos(angle * 11 - seed.phase) * Math.min(34, r * seed.amp);
-            const rr = Math.max(0, r + wobble + 10);
-            const px = x + Math.cos(angle) * rr;
-            const py = y + Math.sin(angle) * rr;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-
-          // Punch out inner clean circle so the new theme inside stays 100% crisp
-          ctx.arc(x, y, Math.max(0, r - 2), 0, Math.PI * 2, true);
-          ctx.fillStyle = inkColor;
-          ctx.fill('evenodd');
-
-          // Subtle wet-ink outline
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = edgeRimColor;
-          ctx.globalAlpha = Math.max(0, 0.45 * (1 - raw));
-          ctx.stroke();
-          ctx.restore();
-
-          // Draw scattered ink droplets ahead of the ink edge
-          ctx.save();
-          ctx.fillStyle = inkColor;
-          ctx.strokeStyle = edgeRimColor;
-          ctx.lineWidth = 1;
-          ctx.globalAlpha = Math.max(0, 0.92 * (1 - raw * 0.85));
-          for (const d of drops) {
-            const dr = r * d.speedMul + d.offset * (0.4 + p * 0.9);
-            const dx = x + Math.cos(d.angle) * dr;
-            const dy = y + Math.sin(d.angle) * dr;
-            const rad = d.size * (1 - raw * 0.35);
-            if (rad > 0.8) {
-              ctx.beginPath();
-              ctx.arc(dx, dy, rad, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.stroke();
-            }
-          }
-          ctx.restore();
-        }
-
-        if (raw < 1) {
-          requestAnimationFrame(draw);
-        } else {
-          canvas.remove();
-        }
-      };
-
-      requestAnimationFrame(draw);
-    };
-
-    const supportsViewTransition =
-      typeof document !== 'undefined' &&
-      typeof document.startViewTransition === 'function';
-
-    if (!supportsViewTransition) {
-      runInkWaveCanvas(680);
-      window.setTimeout(() => setTheme(nextTheme), 180);
-      return;
-    }
-
-    const duration = 820;
-    const transition = document.startViewTransition(() => {
-      document.documentElement.setAttribute('data-theme', nextTheme);
-      flushSync(() => {
-        setTheme(nextTheme);
-      });
-    });
-
-    transition.ready.then(() => {
-      runInkWaveCanvas(duration);
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        }
-      );
+    inkTransitioningRef.current = true;
+    runLiquidInkTransition({
+      x,
+      y,
+      nextTheme,
+      onSwitchTheme: () => {
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        flushSync(() => {
+          setTheme(nextTheme);
+        });
+      },
+      onComplete: () => {
+        inkTransitioningRef.current = false;
+      },
     });
   };
 
