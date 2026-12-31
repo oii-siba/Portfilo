@@ -5383,14 +5383,21 @@ h3,
   color: #38bdf8;
 }
 
-/* Full-Page Project Detail View */
+/* Full-Page Project & Certificate Detail View */
 .project-detail-card {
   max-width: 780px;
   margin: 0 auto;
-  padding: 16px 6px 40px;
+  padding: 28px 32px 40px;
   display: flex;
   flex-direction: column;
   gap: 22px;
+  background-color: var(--card-bg);
+  background-image:
+    linear-gradient(to right, var(--card-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--card-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-bento);
 }
 
 .pd-floating-pill {
@@ -5730,7 +5737,7 @@ h3,
   }
 
   .project-detail-card {
-    padding: 12px 4px 108px;
+    padding: 20px 18px 108px;
     gap: 18px;
   }
 
