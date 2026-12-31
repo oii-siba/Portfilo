@@ -2455,7 +2455,8 @@ h3,
 }
 
 @media (hover: none), (max-width: 768px) {
-  .projects-grid.is-list-view.has-hovered-row .project-list-row:not(.is-hovered) {
+  .projects-grid.is-list-view.has-hovered-row .project-list-row:not(.is-hovered),
+  .certs-list.has-hovered-row .cert-row-wrap:not(.is-hovered) {
     opacity: 1;
     filter: none;
   }
@@ -2615,6 +2616,18 @@ h3,
 
 .cert-row-wrap {
   position: relative;
+  transition: opacity 0.24s ease, filter 0.24s ease;
+}
+
+.certs-list.has-hovered-row .cert-row-wrap:not(.is-hovered) {
+  opacity: 0.32;
+  filter: blur(1.6px);
+}
+
+.cert-row-wrap.is-hovered {
+  z-index: 30;
+  opacity: 1;
+  filter: none;
 }
 
 .cert-row-card {

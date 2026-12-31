@@ -120,11 +120,11 @@ export default function CertificationsSection({ onSelectCertificate }) {
           </div>
         </div>
 
-        <div className="certs-list">
+        <div className={`certs-list ${hoveredCert ? 'has-hovered-row' : ''}`}>
           {CERTIFICATIONS.map((cert) => (
             <div
               key={cert.id}
-              className="cert-row-wrap"
+              className={`cert-row-wrap ${hoveredCert === cert.id ? 'is-hovered' : ''}`}
               onMouseEnter={() => setHoveredCert(cert.id)}
               onMouseLeave={() => setHoveredCert(null)}
             >
