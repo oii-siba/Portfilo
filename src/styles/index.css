@@ -2223,6 +2223,24 @@ h3,
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.experience-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.experience-org-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.experience-org-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .experience-org-name {

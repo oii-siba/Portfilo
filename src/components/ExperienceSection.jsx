@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, ChevronDown, ArrowRight } from 'lucide-react';
+import { Briefcase, ChevronDown } from 'lucide-react';
 import { EXPERIENCE_DATA } from '../data/portfolioData';
 import { TechIcon } from './TechIcons';
 
@@ -15,7 +15,7 @@ const TAG_ICON_MAP = {
   CSS: 'css',
 };
 
-export default function ExperienceSection({ onOpenFullExperience }) {
+export default function ExperienceSection() {
   const [expandedIds, setExpandedIds] = useState({ [EXPERIENCE_DATA[0]?.id]: true });
 
   const toggleExpand = (id) => {
@@ -29,18 +29,9 @@ export default function ExperienceSection({ onOpenFullExperience }) {
           <div className="section-title-cluster">
             <span className="section-badge">Experience</span>
             <p className="section-lead-note">
-              Teams and communities I&apos;ve collaborated with (editable placeholders).
+              Teams and initiatives I&apos;ve founded and collaborated with.
             </p>
           </div>
-
-          <button
-            type="button"
-            className="editorial-link-btn"
-            onClick={onOpenFullExperience}
-          >
-            <span>View Full Experience</span>
-            <ArrowRight size={16} strokeWidth={2.3} />
-          </button>
         </div>
 
         <div className="experience-timeline">
@@ -55,10 +46,31 @@ export default function ExperienceSection({ onOpenFullExperience }) {
                       style={{ backgroundColor: item.logoBg }}
                       aria-hidden="true"
                     >
-                      {item.logoText}
+                      {item.logo ? (
+                        <img
+                          src={item.logo}
+                          alt={`${item.organization} logo`}
+                          className="experience-logo-img"
+                        />
+                      ) : (
+                        item.logoText
+                      )}
                     </span>
                     <div>
-                      <h3 className="experience-org-name">{item.organization}</h3>
+                      <h3 className="experience-org-name">
+                        {item.url ? (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="experience-org-link"
+                          >
+                            {item.organization}
+                          </a>
+                        ) : (
+                          item.organization
+                        )}
+                      </h3>
                       <div className="experience-role-line">
                         <Briefcase size={14} strokeWidth={2.2} />
                         <span className="experience-role-title">{item.role}</span>
