@@ -143,6 +143,18 @@ export default function SkyBackdrop({ theme }: { theme: 'light' | 'dark' }) {
   }, []);
 
   const p = theme === 'dark' ? 1 : scrollProgress;
+
+  useEffect(() => {
+    if (theme === 'light' && scrollProgress >= 0.62) {
+      document.documentElement.setAttribute('data-sky-night', 'true');
+    } else {
+      document.documentElement.removeAttribute('data-sky-night');
+    }
+    return () => {
+      document.documentElement.removeAttribute('data-sky-night');
+    };
+  }, [theme, scrollProgress]);
+
   const topColor = sampleGradient(SKY_TOP_STOPS, p);
   const midColor = sampleGradient(SKY_MID_STOPS, p);
 
