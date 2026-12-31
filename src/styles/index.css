@@ -5432,12 +5432,16 @@ h3,
 }
 
 [data-sky-night='true'] .project-detail-card .pd-action-pill:not(.is-primary),
-[data-sky-night='true'] .project-detail-card .pd-glance-item,
 [data-sky-night='true'] .project-detail-card .pd-stack-pill {
   background-color: rgba(15, 23, 42, 0.56);
   border-color: rgba(255, 255, 255, 0.18);
   color: #f1f5f9;
   backdrop-filter: blur(8px);
+}
+
+[data-sky-night='true'] .project-detail-card .pd-glance-item {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 [data-sky-night='true'] .project-detail-card .pd-hero-media {
@@ -5684,7 +5688,7 @@ h3,
   padding: 12px 14px;
   border-radius: 12px;
   border: 1.25px solid var(--border);
-  background-color: var(--card-subtle);
+  background-color: transparent;
   display: flex;
   flex-direction: column;
   gap: 4px;
