@@ -8,7 +8,58 @@ import {
   Github,
   Share2,
   Check,
+  Sparkles,
+  Flame,
+  Zap,
+  Box,
+  Cpu,
+  ShieldCheck,
+  Smartphone,
+  FolderArchive,
+  Radio,
+  MessageCircle,
+  Monitor,
+  Youtube,
+  HeartPulse,
+  Code2,
+  Volume2,
+  Server,
+  Triangle,
 } from 'lucide-react';
+import { TechIcon } from './TechIcons';
+
+function StackTagIcon({ tag }) {
+  const t = tag.toLowerCase();
+  if (t.includes('react')) return <TechIcon name="react" size={17} />;
+  if (t.includes('next.js') || t.includes('nextjs')) return <TechIcon name="nextjs" size={17} />;
+  if (t.includes('typescript')) return <TechIcon name="typescript" size={17} />;
+  if (t.includes('javascript')) return <TechIcon name="javascript" size={17} />;
+  if (t.includes('tailwind')) return <TechIcon name="tailwind" size={17} />;
+  if (t.includes('python')) return <TechIcon name="python" size={17} />;
+  if (t.includes('node')) return <TechIcon name="nodejs" size={17} />;
+  if (t.includes('docker')) return <TechIcon name="docker" size={17} />;
+  if (t.includes('figma')) return <TechIcon name="figma" size={17} />;
+  if (t.includes('firebase')) return <Flame size={16} color="#F59E0B" strokeWidth={2.2} />;
+  if (t.includes('vite')) return <Zap size={16} color="#A855F7" strokeWidth={2.2} />;
+  if (t.includes('vercel')) return <Triangle size={15} fill="currentColor" strokeWidth={2} />;
+  if (t.includes('gemini') || t.includes('edge ai') || t.includes('ai assistant') || t.includes('ml '))
+    return <Sparkles size={16} color="#38BDF8" strokeWidth={2.1} />;
+  if (t.includes('three') || t.includes('3d')) return <Box size={16} color="#06B6D4" strokeWidth={2.1} />;
+  if (t.includes('robotics') || t.includes('autonomous') || t.includes('simulation'))
+    return <Cpu size={16} color="#F97316" strokeWidth={2.1} />;
+  if (t.includes('tls') || t.includes('sec')) return <ShieldCheck size={16} color="#10B981" strokeWidth={2.1} />;
+  if (t.includes('pwa')) return <Smartphone size={16} color="#6366F1" strokeWidth={2.1} />;
+  if (t.includes('file')) return <FolderArchive size={16} color="#EC4899" strokeWidth={2.1} />;
+  if (t.includes('websocket') || t.includes('sync')) return <Radio size={16} color="#22C55E" strokeWidth={2.1} />;
+  if (t.includes('whatsapp')) return <MessageCircle size={16} color="#25D366" strokeWidth={2.1} />;
+  if (t.includes('windows')) return <Monitor size={16} color="#0EA5E9" strokeWidth={2.1} />;
+  if (t.includes('youtube')) return <Youtube size={16} color="#EF4444" strokeWidth={2.1} />;
+  if (t.includes('health')) return <HeartPulse size={16} color="#F43F5E" strokeWidth={2.1} />;
+  if (t.includes('monaco')) return <Code2 size={16} color="#3B82F6" strokeWidth={2.1} />;
+  if (t.includes('tts')) return <Volume2 size={16} color="#8B5CF6" strokeWidth={2.1} />;
+  if (t.includes('mcp') || t.includes('server')) return <Server size={16} color="#14B8A6" strokeWidth={2.1} />;
+  return <TechIcon name="apis" size={16} />;
+}
 
 const DETAIL_SECTIONS = [
   { id: 'pd-glance', label: 'At a glance' },
@@ -175,7 +226,10 @@ export default function ProjectDetailView({
             <div className="pd-stack-pills">
               {project.tags.map((tag) => (
                 <span key={tag} className="pd-stack-pill">
-                  {tag}
+                  <span className="pd-stack-icon" aria-hidden="true">
+                    <StackTagIcon tag={tag} />
+                  </span>
+                  <span>{tag}</span>
                 </span>
               ))}
             </div>
