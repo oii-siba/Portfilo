@@ -2609,7 +2609,7 @@ h3,
 .certs-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 2px;
 }
 
 .cert-row-wrap {
@@ -2621,16 +2621,21 @@ h3,
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 13px 16px;
-  background-color: var(--card-bg);
-  border: var(--border-width) solid var(--border);
-  border-radius: 14px;
-  transition: transform 0.2s var(--ease-editorial), background-color 0.2s ease;
+  padding: 10px 10px;
+  margin: 0 -10px;
+  background-color: transparent;
+  border: none;
+  border-radius: 10px;
+  transition: background-color 0.18s ease, transform 0.18s var(--ease-editorial);
 }
 
 .cert-row-card:hover {
-  transform: translateX(4px);
-  background-color: var(--card-subtle);
+  transform: translateX(3px);
+  background-color: rgba(20, 20, 19, 0.04);
+}
+
+:root[data-theme='dark'] .cert-row-card:hover {
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .cert-left {
@@ -2640,14 +2645,14 @@ h3,
 }
 
 .cert-logo-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: var(--border-width) solid #222222;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
   color: #111111;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2656,15 +2661,15 @@ h3,
 
 .cert-title {
   font-family: var(--font-sans);
-  font-size: 0.98rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .cert-meta-mobile {
   display: none;
   font-size: 0.78rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .cert-right {
@@ -2676,20 +2681,17 @@ h3,
 
 .cert-issuer {
   font-size: 0.84rem;
-  color: var(--text-secondary);
-  font-weight: 600;
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
-.cert-verify-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border: 1.25px solid var(--border);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 600;
+.cert-preview-thumb {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid var(--divider);
 }
 
 .cert-hover-preview {

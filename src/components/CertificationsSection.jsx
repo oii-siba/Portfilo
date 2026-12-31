@@ -1,6 +1,70 @@
 import React, { useState } from 'react';
-import { Award, ExternalLink, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
+
+function CertBrandLogo({ badgeCode }) {
+  if (badgeCode === 'OR') {
+    return (
+      <span
+        className="cert-logo-badge"
+        style={{ backgroundColor: '#C74634' }}
+        aria-hidden="true"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <rect
+            x="3.5"
+            y="7.5"
+            width="17"
+            height="9"
+            rx="4.5"
+            stroke="#FFFFFF"
+            strokeWidth="2.4"
+          />
+        </svg>
+      </span>
+    );
+  }
+
+  if (badgeCode === 'FS') {
+    return (
+      <span
+        className="cert-logo-badge"
+        style={{ backgroundColor: '#FEF9C3', border: '1px solid rgba(234, 179, 8, 0.45)' }}
+        aria-hidden="true"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <path d="M5 7l4 4-4 4" stroke="#16A34A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M11 4l4 4-4 4" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M11 12l4 4-4 4" stroke="#EAB308" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M16 8l4 4-4 4" stroke="#EF4444" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    );
+  }
+
+  if (badgeCode === 'FK') {
+    return (
+      <span
+        className="cert-logo-badge"
+        style={{ backgroundColor: '#FFE500' }}
+        aria-hidden="true"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M15.5 4H13c-2.2 0-3.5 1.3-3.5 3.5V10H7v3h2.5v7h3.2v-7H15l.6-3h-2.9V7.8c0-.7.4-1.1 1.1-1.1h1.7V4z"
+            fill="#2874F0"
+          />
+        </svg>
+      </span>
+    );
+  }
+
+  return (
+    <span className="cert-logo-badge" aria-hidden="true">
+      {badgeCode}
+    </span>
+  );
+}
 
 export default function CertificationsSection() {
   const [hoveredCert, setHoveredCert] = useState(null);
@@ -20,10 +84,9 @@ export default function CertificationsSection() {
           <div className="section-title-cluster">
             <span className="section-badge">Certifications</span>
             <p className="section-lead-note">
-              Hover to preview credentials, or click to view the full certificate.
+              Courses and certifications I&apos;ve completed. Hover to preview one, or click to view it.
             </p>
           </div>
-          <Award size={20} strokeWidth={2.2} className="certs-header-icon" aria-hidden="true" />
         </div>
 
         <div className="certs-list">
@@ -42,13 +105,7 @@ export default function CertificationsSection() {
                 onClick={(e) => handleCertClick(e, cert)}
               >
                 <div className="cert-left">
-                  <span
-                    className="cert-logo-badge"
-                    style={{ backgroundColor: cert.badgeColor }}
-                    aria-hidden="true"
-                  >
-                    {cert.badgeCode}
-                  </span>
+                  <CertBrandLogo badgeCode={cert.badgeCode} />
                   <div className="cert-text">
                     <h3 className="cert-title">{cert.title}</h3>
                     <span className="cert-meta-mobile">
@@ -59,15 +116,18 @@ export default function CertificationsSection() {
 
                 <div className="cert-right">
                   <span className="cert-issuer">{cert.issuer}</span>
-                  <span className="cert-verify-pill">
-                    <span>View</span>
-                    <ExternalLink size={13} strokeWidth={2.2} />
-                  </span>
                 </div>
               </a>
 
               {hoveredCert === cert.id && (
                 <div className="cert-hover-preview" role="tooltip">
+                  {cert.previewImages && cert.previewImages[0] && (
+                    <img
+                      src={cert.previewImages[0]}
+                      alt={cert.title}
+                      className="cert-preview-thumb"
+                    />
+                  )}
                   <div className="cert-preview-top">
                     <span className="cert-preview-id">{cert.credentialId}</span>
                     <span>{cert.date}</span>
