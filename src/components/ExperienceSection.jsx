@@ -13,6 +13,8 @@ const TAG_ICON_MAP = {
   Git: 'git',
   Figma: 'figma',
   CSS: 'css',
+  Firebase: 'firebase',
+  'Robotics & 3D CAD': 'robotics',
 };
 
 export default function ExperienceSection() {

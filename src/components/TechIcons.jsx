@@ -138,6 +138,22 @@ export function TechIcon({ name, size = 18 }) {
           <rect x="9.6" y="5" width="2.8" height="2.4" fill="#0EA5E9" stroke="#111111" strokeWidth="1.1" />
         </svg>
       );
+    case 'firebase':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.5 17.5L7.1 3.8C7.2 3.2 8.0 3.1 8.3 3.6L11.2 9.1L14.2 6.2C14.6 5.8 15.3 6.0 15.4 6.6L19.5 17.5L12.3 21.5C11.9 21.7 11.4 21.7 11.0 21.5L4.5 17.5Z" fill="#FFA000" />
+          <path d="M4.5 17.5L14.2 6.2C14.6 5.8 15.3 6.0 15.4 6.6L19.5 17.5L12.3 21.5C11.9 21.7 11.4 21.7 11.0 21.5L4.5 17.5Z" fill="#FFCA28" />
+          <path d="M4.5 17.5L11.2 9.1L8.3 3.6C8.0 3.1 7.2 3.2 7.1 3.8L4.5 17.5Z" fill="#F57C00" />
+        </svg>
+      );
+    case 'robotics':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L20 7V17L12 21.5L4 17V7L12 2.5Z" fill="#0EA5E9" fillOpacity="0.16" stroke="#0284C7" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M12 2.5V12M12 12L20 7M12 12L4 7" stroke="#0284C7" strokeWidth="1.5" strokeLinejoin="round" />
+          <circle cx="12" cy="12" r="2.2" fill="#0284C7" />
+        </svg>
+      );
     default:
       return null;
   }

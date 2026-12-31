@@ -2309,20 +2309,21 @@ h3,
 .experience-tags-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px 14px;
 }
 
 .exp-tag-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  background-color: var(--card-subtle);
-  border: 1.25px solid var(--border);
-  border-radius: 8px;
+  gap: 6px;
+  padding: 2px 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
   font-family: var(--font-display);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  color: var(--text-secondary);
 }
 
 /* 04. Projects Grid/List Toggle & Featured Badge */
