@@ -118,13 +118,20 @@ export default function ProjectsSection({ onSelectProject }) {
                   }
                 }}
               >
-                {hoveredListId === project.id && !brokenImages[project.id] && (
-                  <div className="project-list-hover-preview" aria-hidden="true">
-                    <img
-                      src={project.image}
-                      alt=""
-                      className="project-list-hover-img"
-                    />
+                {hoveredListId === project.id && (
+                  <div className="project-list-hover-preview" role="tooltip">
+                    {!brokenImages[project.id] && project.image && (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="cert-preview-thumb"
+                      />
+                    )}
+                    <div className="cert-preview-top">
+                      <span className="cert-preview-id">{project.category}</span>
+                      <span>{project.date}</span>
+                    </div>
+                    <p>{project.description}</p>
                   </div>
                 )}
                 <div className="project-list-logo-box" aria-hidden="true">

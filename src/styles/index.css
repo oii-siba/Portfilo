@@ -2399,12 +2399,13 @@ h3,
   bottom: calc(100% + 10px);
   left: 8px;
   width: 280px;
-  aspect-ratio: 16 / 10;
-  border-radius: 14px;
-  border: 1.5px solid var(--border);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
   background-color: var(--card-bg);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
-  overflow: hidden;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
   pointer-events: none;
   z-index: 40;
   animation: listPreviewPop 0.22s var(--ease-editorial) both;
