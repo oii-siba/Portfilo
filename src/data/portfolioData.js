@@ -273,6 +273,18 @@ export const CERTIFICATIONS = [
     previewSummary:
       'Successfully passed the Flipkart Supply Chain Operations Academy (SCOA) pre-assessment exam with exemplary performance.',
   },
+  {
+    id: 'cert-5',
+    title: "HackMatrix '26 — Certificate of Appreciation",
+    issuer: 'MLH × ACM · Adamas University',
+    date: 'Nov 2026',
+    badgeColor: '#1D3557',
+    badgeCode: 'MLH',
+    credentialId: 'HMX-FDM3-X91X',
+    verifyUrl: '/certificates/hackmatrix-26-appreciation.pdf',
+    previewSummary:
+      "Participated in HackMatrix '26 (Team Binary Beats) organized by Major League Hacking (MLH) in association with ACM at Adamas University.",
+  },
 ];
 
 export const TECH_STACK_CATEGORIES = [

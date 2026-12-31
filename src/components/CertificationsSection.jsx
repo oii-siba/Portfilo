@@ -76,6 +76,22 @@ function CertBrandLogo({ badgeCode }) {
     );
   }
 
+  if (badgeCode === 'MLH') {
+    return (
+      <span
+        className="cert-logo-badge"
+        style={{ backgroundColor: '#FFFFFF', border: '1px solid rgba(29, 53, 87, 0.16)' }}
+        aria-hidden="true"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M2.5 16V8h2.1l1.7 3.2L8 8h2.1v8H8.3v-4.5L6.7 14.5h-.8L4.3 11.5V16H2.5z" fill="#E73427" />
+          <path d="M11.4 8h1.9v6.3h3.2V16h-5.1V8z" fill="#1D3557" />
+          <path d="M17.2 8H19v3.1h2.2V8H23v8h-1.8v-3.2H19V16h-1.8V8z" fill="#F59E0B" />
+        </svg>
+      </span>
+    );
+  }
+
   return (
     <span className="cert-logo-badge" aria-hidden="true">
       {badgeCode}
