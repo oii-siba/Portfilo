@@ -491,56 +491,6 @@ export default function App() {
         </div>
       </Modal>
 
-      {/* Project Detail Modal */}
-      <Modal
-        isOpen={Boolean(selectedProject)}
-        onClose={() => setSelectedProject(null)}
-        badge={selectedProject?.category}
-        title={selectedProject?.title || ''}
-      >
-        {selectedProject && (
-          <div className="modal-project-content">
-            <div className="modal-project-img-wrap">
-              <img src={selectedProject.image} alt={selectedProject.title} />
-            </div>
-            <p className="modal-project-desc">{selectedProject.longDescription}</p>
-            <div className="modal-project-tags">
-              {selectedProject.tags.map((tag) => (
-                <span key={tag} className="modal-tag-pill">
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <div className="modal-project-actions">
-              {selectedProject.liveUrl ? (
-                <a
-                  href={selectedProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                >
-                  <span>Open Live Preview</span>
-                  <ExternalLink size={16} />
-                </a>
-              ) : (
-                <span className="btn btn-secondary" aria-label="Deployment in progress">
-                  <span>In Progress (Not Deployed Yet)</span>
-                </span>
-              )}
-              <a
-                href={selectedProject.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                <Github size={16} />
-                <span>Source Code</span>
-              </a>
-            </div>
-          </div>
-        )}
-      </Modal>
-
       {/* Contact Modal */}
       <Modal
         isOpen={contactModalOpen}
