@@ -29,14 +29,22 @@ function CertBrandLogo({ badgeCode }) {
     return (
       <span
         className="cert-logo-badge"
-        style={{ backgroundColor: '#FEF9C3', border: '1px solid rgba(234, 179, 8, 0.45)' }}
+        style={{
+          backgroundColor: '#FFFFFF',
+          border: '1px solid rgba(29, 53, 103, 0.16)',
+        }}
         aria-hidden="true"
       >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-          <path d="M5 7l4 4-4 4" stroke="#16A34A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M11 4l4 4-4 4" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M11 12l4 4-4 4" stroke="#EAB308" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M16 8l4 4-4 4" stroke="#EF4444" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M5.5 5.2l2.1 2-2.1 2" stroke="#16A34A" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M9.2 2.8l2.1 2-2.1 2" stroke="#0284C7" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M9.2 7.6l2.1 2-2.1 2" stroke="#FACC15" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12.9 5.2l2.1 2-2.1 2" stroke="#EF4444" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M11.6 10.6c-1.4 0-2.1.8-2.1 2.1v1.1H8v2.1h1.5v5.3h2.4v-5.3h2l.4-2.1h-2.4v-1c0-.5.3-.8.9-.8h1.3v-1.4h-2.5z"
+            fill="#1D3567"
+          />
+          <rect x="4" y="19.5" width="4.2" height="1.3" rx="0.65" fill="#EF4444" />
         </svg>
       </span>
     );
@@ -46,14 +54,23 @@ function CertBrandLogo({ badgeCode }) {
     return (
       <span
         className="cert-logo-badge"
-        style={{ backgroundColor: '#FFE500' }}
+        style={{ backgroundColor: '#FFE500', border: '1px solid rgba(40, 116, 240, 0.2)' }}
         aria-hidden="true"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
           <path
-            d="M15.5 4H13c-2.2 0-3.5 1.3-3.5 3.5V10H7v3h2.5v7h3.2v-7H15l.6-3h-2.9V7.8c0-.7.4-1.1 1.1-1.1h1.7V4z"
-            fill="#2874F0"
+            d="M8.5 7.5V6.2c0-1.8 1.5-3.2 3.5-3.2s3.5 1.4 3.5 3.2v1.3"
+            stroke="#F59E0B"
+            strokeWidth="1.6"
+            strokeLinecap="round"
           />
+          <rect x="4.5" y="7" width="15" height="13.5" rx="2.5" fill="#FFD400" />
+          <path d="M8 9.2c1.2 1.8 6.8 1.8 8 0" stroke="#FFFFFF" strokeWidth="1.3" strokeLinecap="round" opacity="0.85" />
+          <path
+            d="M14.7 10.8h-2c-1.5 0-2.4.9-2.4 2.4v1.1H8.8v1.9h1.5v4.3h2.2v-4.3h1.8l.4-1.9h-2.2v-.9c0-.5.3-.8.9-.8h1.3v-1.8z"
+            fill="#1D6FE8"
+          />
+          <path d="M6.2 14.9h2.2M5.5 16.3h2.6" stroke="#1D6FE8" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
       </span>
     );
