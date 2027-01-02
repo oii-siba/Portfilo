@@ -1,88 +1,75 @@
-# Sibsankar Maity — Portfolio
+<div align="center">
 
-An interactive, editorial-style developer portfolio built with **React**, **Vite**, and **TypeScript**. Designed with a Swiss-grid bento layout, live sky-to-night scroll transitions, SVG-filtered liquid ink theme switching, and dedicated detail views for projects and certifications.
+# Sibsankar Maity — Interactive Developer Portfolio
+
+A Swiss-grid bento portfolio crafted with **React**, **Vite**, and **TypeScript** — featuring an SVG-filtered **Liquid Ink Diffusion** theme transition, a live **Day → Sunset → Night** scroll sky with real-time weather, and dedicated editorial detail pages for projects and certifications.
+
+[![React](https://img.shields.io/badge/React-18.3-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5+-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
+
+</div>
 
 ---
 
-## ✨ Features
+## ✨ Highlights
 
-- **Liquid Ink Diffusion Theme Transition** (`src/lib/inkTransition.ts`)  
-  Custom SVG `<feTurbulence>` + `<feDisplacementMap>` fluid ink spread starting from the exact toggle button coordinates, with branching tendrils, watercolor diffusion halo, and `prefers-reduced-motion` support.
-- **Dynamic Sky Backdrop & Live Weather** (`src/components/SkyBackdrop.tsx`)  
-  Smoothly transitions from daytime sky → warm sunset → starry midnight as you scroll, paired with live local weather & time via Open-Meteo.
-- **Dedicated Project & Certificate Detail Pages** (`ProjectDetailView.jsx`, `CertificateDetailView.jsx`)  
-  - Hover previews with focus-blur on non-hovered rows in both Projects (List view) and Certifications.
-  - Full-page detail views with adaptive night-sky contrast, stack icons, high-res certificate galleries, native Web Share API (`navigator.share` with clipboard fallback), and Previous/Next navigation.
-- **Persistent Scroll-Progress Pill**  
-  Fixed bottom-center section indicator with a live circular scroll-progress ring across the home page and detail pages.
-- **Interactive Extras**  
-  - GitHub contribution heatmap (`GithubHeatmap.tsx`)
-  - Live / Recently Played Spotify widget (`MusicPlayer.tsx`)
-  - Interactive Oneko companion (`OnekoCompanion.tsx`)
-  - Sound feedback toggle, Resume viewer, and Book-a-Call / Contact modals
+| Feature | Implementation | Description |
+| :--- | :--- | :--- |
+| **Liquid Ink Theme Toggle** | `src/lib/inkTransition.ts` | Dual-octave SVG `<feTurbulence>` + `<feDisplacementMap>` fluid ink spread from the exact toggle coordinates with branching tendrils, watercolor halo, and natural paper absorption. |
+| **Dynamic Sky & Weather** | `src/components/SkyBackdrop.tsx` | Smoothly morphs from daytime sky to sunset and starry midnight on scroll, synced with live weather & local time via Open-Meteo. |
+| **Editorial Detail Pages** | `ProjectDetailView.jsx`, `CertificateDetailView.jsx` | Full-page views with adaptive night-sky contrast, stack logos, high-res certificate galleries, native Web Share API (`navigator.share`), and Previous/Next navigation. |
+| **Focus-Blur Hover Previews** | `ProjectsSection.jsx`, `CertificationsSection.jsx` | Hovering any list row keeps it sharp while softly blurring sibling rows and revealing an instant preview card. |
+| **Persistent Scroll Pill** | `src/App.jsx` | Fixed bottom-center indicator displaying the active section and a live circular scroll-progress ring across every page. |
+| **Interactive Extras** | `GithubHeatmap.tsx`, `MusicPlayer.tsx`, `OnekoCompanion.tsx` | GitHub contribution graph, live/recent Spotify widget, Oneko cat companion, sound feedback toggle, and interactive modals. |
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** React 18, TypeScript, JSX, CSS3 (Custom Properties & Grid Bento System)
-- **Build Tool:** Vite 6
-- **Icons & Graphics:** Lucide React, Custom SVG Brand & Tech Icons, SVG Fluid Filters
+- **Core:** React 18, TypeScript, Vite 6
+- **Styling:** Custom CSS3 design system (`src/styles/index.css`) with Light/Dark themes & Swiss-grid bento cards
+- **Graphics & Icons:** Lucide React, custom SVG tech & brand icons, SVG turbulence/displacement filters
 
 ---
 
 ## 📁 Project Structure
 
 ```text
+Portfilo/
 ├── public/
-│   ├── certificates/        # High-res certificate images & original PDFs
-│   ├── images/              # Project previews, logos & avatars
-│   └── resume/              # Resume PDF
+│   ├── certificates/          # High-res certificate images & original PDFs
+│   ├── images/                # Project previews, logos & avatars
+│   └── resume/                # Resume PDF
 ├── src/
-│   ├── components/
-│   │   ├── CertificateDetailView.jsx
-│   │   ├── CertificationsSection.jsx
-│   │   ├── ProjectDetailView.jsx
-│   │   ├── ProjectsSection.jsx
-│   │   ├── SkyBackdrop.tsx
-│   │   ├── TechStackSection.jsx
-│   │   ├── GithubHeatmap.tsx
-│   │   ├── MusicPlayer.tsx
-│   │   └── OnekoCompanion.tsx
-│   ├── data/
-│   │   └── portfolioData.js # Personal info, projects, experience & certifications
-│   ├── lib/
-│   │   └── inkTransition.ts # Liquid ink diffusion SVG filter animation
-│   ├── styles/
-│   │   └── index.css
-│   └── App.jsx
+│   ├── components/            # Modular UI sections & detail views
+│   ├── data/portfolioData.js  # Centralized projects, experience & certifications data
+│   ├── lib/inkTransition.ts   # Liquid ink diffusion theme transition engine
+│   ├── styles/index.css       # Global design tokens, themes & responsive styles
+│   └── App.jsx                # Root application state & layout
+├── CONTRIBUTING.md
+├── LICENSE
 └── package.json
 ```
 
 ---
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (v18+ recommended)
-- npm
-
-### Installation & Local Development
+## 🚀 Local Development
 
 ```bash
-# Clone the repository
-git clone https://github.com/oii-siba/<your-repo-name>.git
-cd <your-repo-name>
+# 1. Clone the repository
+git clone https://github.com/oii-siba/Portfilo.git
+cd Portfilo
 
-# Install dependencies
+# 2. Install dependencies
 npm install
 
-# Start development server
+# 3. Start the Vite dev server
 npm run dev
 ```
 
-### Build for Production
+### Production Build
 
 ```bash
 npm run build
@@ -91,8 +78,16 @@ npm run preview
 
 ---
 
-## 📬 Connect
+## 🤝 Contributing
 
-- **GitHub:** [@oii-siba](https://github.com/oii-siba)
-- **X (Twitter):** [@Siba0798](https://x.com/Siba0798)
-- **Email:** maitysibsankar56@gmail.com
+Contributions, bug reports, and feature suggestions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+  Made with care by <a href="https://github.com/oii-siba">Sibsankar Maity</a> · <a href="mailto:maitysibsankar56@gmail.com">maitysibsankar56@gmail.com</a>
+</div>
