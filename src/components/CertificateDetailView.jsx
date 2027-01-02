@@ -58,6 +58,18 @@ export default function CertificateDetailView({
     const shareUrl = certificate.verifyUrl
       ? new URL(certificate.verifyUrl, window.location.origin).href
       : window.location.href;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: certificate.title,
+          text: `${certificate.title} — ${certificate.issuer}`,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);

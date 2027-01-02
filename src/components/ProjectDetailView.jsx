@@ -106,6 +106,18 @@ export default function ProjectDetailView({
 
   const handleShare = async () => {
     const shareUrl = project.liveUrl || project.githubUrl || window.location.href;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: project.title,
+          text: project.description,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);

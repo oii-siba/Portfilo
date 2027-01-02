@@ -71,7 +71,7 @@ export const EXPERIENCE_DATA = [
     startDate: '2026',
     endDate: 'Present',
     summary:
-      'Student-led advanced robotics and autonomous systems initiative created in 2026 in Barasat, West Bengal (connected to Adamas University), focused on next-generation robotics, autonomous drones, AI systems, and open-source educational hardware.',
+      'Student-led advanced robotics and autonomous systems initiative created in 2026 in Barasat, West Bengal (Adamas University), focused on next-generation robotics, autonomous drones, AI systems, and open-source educational hardware.',
     details: [
       'Founded and architected the TitanX Robotics Cyber Portal (titanx-robotics.vercel.app) backed by SSL encryption, Google Firebase Auth (Login with Google & Guest Explorer), and cloud Firestore.',
       'Built core modules including Robotics Builder (simulation tools, software modules, project schematics & 3D CAD files), Events & Team rosters, and an integrated TitanX AI Assistant chat widget.',
