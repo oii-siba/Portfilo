@@ -71,6 +71,8 @@ export default function App() {
 
   const [callDuration, setCallDuration] = useState('15 min');
   const [callSlot, setCallSlot] = useState('10:30 AM IST');
+  const [customCallDate, setCustomCallDate] = useState('');
+  const [customCallTime, setCustomCallTime] = useState('');
   const [callEmail, setCallEmail] = useState('');
   const [callBooked, setCallBooked] = useState(false);
   const [callSending, setCallSending] = useState(false);
@@ -270,10 +272,37 @@ export default function App() {
     }
   };
 
+  const formatCustomSlot = () => {
+    if (!customCallDate && !customCallTime) return '';
+    const datePart = customCallDate
+      ? new Date(`${customCallDate}T00:00:00`).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      : '';
+    let timePart = '';
+    if (customCallTime) {
+      const [hhStr, mmStr] = customCallTime.split(':');
+      const hh = Number(hhStr);
+      const suffix = hh >= 12 ? 'PM' : 'AM';
+      const h12 = hh % 12 || 12;
+      timePart = `${h12}:${mmStr} ${suffix}`;
+    }
+    return [datePart, timePart].filter(Boolean).join(' · ');
+  };
+
+  const resolvedCallSlot = callSlot === 'Custom' ? formatCustomSlot() : callSlot;
+
   const handleCallSubmit = async (e) => {
     e.preventDefault();
     if (callSending) return;
     if (!callEmail.trim()) return;
+    if (callSlot === 'Custom' && (!customCallDate || !customCallTime)) {
+      setCallError('Please select your preferred date and time.');
+      return;
+    }
+    const finalSlot = callSlot === 'Custom' ? formatCustomSlot() : callSlot;
     playClickTone();
     setCallSending(true);
     setCallError('');
@@ -285,7 +314,7 @@ export default function App() {
           type: 'call',
           email: callEmail.trim(),
           duration: callDuration,
-          slot: callSlot,
+          slot: finalSlot,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -559,8 +588,9 @@ export default function App() {
             <CheckCircle2 size={42} strokeWidth={2} className="success-icon" />
             <h4>Call Request Noted!</h4>
             <p>
-              Selected <strong>{callDuration}</strong> at <strong>{callSlot}</strong>. Feel free to
-              also email <a href={`mailto:${PERSONAL_INFO.email}`}>{PERSONAL_INFO.email}</a>.
+              Selected <strong>{callDuration}</strong> at{' '}
+              <strong>{resolvedCallSlot || callSlot}</strong>. Feel free to also email{' '}
+              <a href={`mailto:${PERSONAL_INFO.email}`}>{PERSONAL_INFO.email}</a>.
             </p>
             <button
               type="button"
@@ -591,17 +621,39 @@ export default function App() {
             <div className="form-field">
               <label>Preferred Time Slot</label>
               <div className="slot-pills-row">
-                {['10:30 AM IST', '04:00 PM IST', '08:30 PM IST'].map((slot) => (
+                {['10:30 AM IST', '04:00 PM IST', '08:30 PM IST', 'Custom'].map((slot) => (
                   <button
                     key={slot}
                     type="button"
                     className={`slot-pill-btn ${callSlot === slot ? 'is-selected' : ''}`}
-                    onClick={() => setCallSlot(slot)}
+                    onClick={() => {
+                      setCallSlot(slot);
+                      setCallError('');
+                    }}
                   >
                     {slot}
                   </button>
                 ))}
               </div>
+              {callSlot === 'Custom' && (
+                <div className="custom-slot-inputs">
+                  <input
+                    type="date"
+                    aria-label="Preferred Date"
+                    required
+                    min={new Date().toISOString().split('T')[0]}
+                    value={customCallDate}
+                    onChange={(e) => setCustomCallDate(e.target.value)}
+                  />
+                  <input
+                    type="time"
+                    aria-label="Preferred Time"
+                    required
+                    value={customCallTime}
+                    onChange={(e) => setCustomCallTime(e.target.value)}
+                  />
+                </div>
+              )}
             </div>
 
             <div className="form-field">

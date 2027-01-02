@@ -5312,6 +5312,13 @@ h3,
   margin: 0;
 }
 
+.custom-slot-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
 .ink-diffusion-overlay {
   position: fixed;
   inset: 0;
