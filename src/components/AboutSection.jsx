@@ -12,7 +12,7 @@ import {
   Instagram,
   Facebook,
 } from 'lucide-react';
-import { PERSONAL_INFO, ABOUT_STATS } from '../data/portfolioData';
+import { PERSONAL_INFO, ABOUT_STATS, PROJECTS } from '../data/portfolioData';
 import GooeyLinkPreview from './GooeyLinkPreview';
 import XLogo from './XLogo';
 
@@ -34,6 +34,17 @@ export default function AboutSection({
   onOpenBookCall,
   onOpenResume,
 }) {
+  const liveProjectsCount = PROJECTS.filter((p) => Boolean(p.liveUrl)).length;
+  const dynamicStats = ABOUT_STATS.map((stat) => {
+    if (stat.id === 'projects') {
+      return { ...stat, value: String(PROJECTS.length) };
+    }
+    if (stat.id === 'clients') {
+      return { ...stat, value: String(liveProjectsCount) };
+    }
+    return stat;
+  });
+
   return (
     <section id="about" className="about-tech-grid reveal-section">
       {/* 01. About Me Card */}
@@ -175,7 +186,7 @@ export default function AboutSection({
         <div className="about-divider" aria-hidden="true" />
 
         <div className="about-stats">
-          {ABOUT_STATS.map((stat) => (
+          {dynamicStats.map((stat) => (
             <div key={stat.id} className="stat-row">
               <div className="stat-icon-box" aria-hidden="true">
                 <StatIcon type={stat.icon} />

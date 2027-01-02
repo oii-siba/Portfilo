@@ -53,8 +53,8 @@ export const PERSONAL_INFO = {
 };
 
 export const ABOUT_STATS = [
-  { id: 'projects', value: '5+', label: 'Projects Completed', icon: 'code' },
-  { id: 'clients', value: '2+', label: 'Live Deployments', icon: 'users' },
+  { id: 'projects', value: '8', label: 'Projects Completed', icon: 'code' },
+  { id: 'clients', value: '7', label: 'Live Deployments', icon: 'users' },
   { id: 'learning', value: '100%', label: 'Learning Mode', icon: 'trophy' },
 ];
 
