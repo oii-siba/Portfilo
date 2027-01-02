@@ -28,34 +28,40 @@ function buildAutoReplyHtml({
   closingText,
 }) {
   const portfolioHref = siteUrl || 'https://github.com/oii-siba';
+  const wordmarkUrl = siteUrl ? `${siteUrl}/images/siba-wordmark.png` : '';
   return `
-    <div style="background-color:#f3f4f6;padding:32px 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;margin:0 auto;background-color:#ffffff;border-radius:18px;border:1px solid #e5e7eb;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,0.06);">
-        <!-- Top Dark Editorial Header with Portrait -->
+    <div style="background-color:#F1F1EF;padding:28px 12px;font-family:-apple-system,BlinkMacSystemFont,'DM Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111111;">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;margin:0 auto;background-color:#FFFFFF;background-image:linear-gradient(to right,rgba(17,17,17,0.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(17,17,17,0.04) 1px,transparent 1px);background-size:24px 24px;border:1.5px solid #111111;border-radius:18px;overflow:hidden;">
+        <!-- Top Editorial Bar -->
         <tr>
-          <td style="background:linear-gradient(135deg,#090d16 0%,#131e3a 100%);padding:24px 26px;">
+          <td style="padding:16px 24px;border-bottom:1px solid rgba(17,17,17,0.12);background-color:rgba(255,255,255,0.88);">
             <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
               <tr>
-                <td width="68" valign="middle">
-                  <img
-                    src="${escapeHtml(avatarUrl)}"
-                    alt="Sibsankar Maity"
-                    width="56"
-                    height="56"
-                    style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2.5px solid #3b82f6;display:block;background-color:#1e293b;"
-                  />
+                <td valign="middle">
+                  <table role="presentation" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td valign="middle">
+                        <img
+                          src="${escapeHtml(avatarUrl)}"
+                          alt="Sibsankar Maity"
+                          width="42"
+                          height="42"
+                          style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid #111111;display:block;"
+                        />
+                      </td>
+                      <td valign="middle" style="padding-left:10px;">
+                        ${
+                          wordmarkUrl
+                            ? `<img src="${escapeHtml(wordmarkUrl)}" alt="Siba" height="22" style="height:22px;width:auto;display:block;" />`
+                            : `<span style="font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:400;color:#111111;">Siba</span>`
+                        }
+                      </td>
+                    </tr>
+                  </table>
                 </td>
-                <td valign="middle" style="padding-left:6px;">
-                  <div style="font-size:18px;font-weight:700;color:#ffffff;letter-spacing:-0.01em;">
-                    Sibsankar Maity
-                  </div>
-                  <div style="font-size:13px;color:#cbd5e1;margin-top:2px;">
-                    Developer &amp; Designer · Full-Stack &amp; AI
-                  </div>
-                </td>
-                <td align="right" valign="top">
-                  <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:rgba(34,197,94,0.16);color:#4ade80;font-size:11px;font-weight:600;border:1px solid rgba(74,222,128,0.28);">
-                    ${escapeHtml(badgeText)}
+                <td align="right" valign="middle">
+                  <span style="display:inline-block;white-space:nowrap;padding:5px 11px;border-radius:999px;background-color:rgba(34,197,94,0.12);color:#15803d;border:1px solid rgba(21,128,61,0.28);font-family:'Courier New',monospace;font-size:11px;font-weight:700;letter-spacing:0.03em;">
+                    ● ${escapeHtml(badgeText)}
                   </span>
                 </td>
               </tr>
@@ -63,39 +69,64 @@ function buildAutoReplyHtml({
           </td>
         </tr>
 
-        <!-- Body -->
+        <!-- Bauhaus Accent Strip + Hero Header -->
         <tr>
-          <td style="padding:26px;">
-            <h1 style="margin:0 0 12px;font-size:22px;font-weight:700;color:#0f172a;letter-spacing:-0.015em;">
+          <td style="padding:26px 24px 10px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:14px;">
+              <tr>
+                <td valign="middle" style="padding-right:6px;">
+                  <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background-color:#FF873D;"></span>
+                </td>
+                <td valign="middle" style="padding-right:10px;">
+                  <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background-color:#F43F46;"></span>
+                </td>
+                <td valign="middle">
+                  <span style="font-family:'Courier New',monospace;font-size:11px;font-weight:700;color:#555555;letter-spacing:0.06em;text-transform:uppercase;">
+                    Sibsankar Maity · Portfolio
+                  </span>
+                </td>
+              </tr>
+            </table>
+
+            <h1 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.12;color:#111111;letter-spacing:-0.015em;">
               ${escapeHtml(heading)}
             </h1>
-            <p style="margin:0 0 18px;font-size:15px;line-height:1.65;color:#334155;">
+            <p style="margin:0 0 18px;font-size:15px;line-height:1.65;color:#3f3f46;">
               ${greetingHtml}
             </p>
+          </td>
+        </tr>
 
-            <div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #2563eb;border-radius:10px;padding:15px 18px;margin-bottom:20px;font-size:14px;line-height:1.65;color:#1e293b;">
+        <!-- Highlighted Message / Slot Card -->
+        <tr>
+          <td style="padding:0 24px 20px;">
+            <div style="background-color:#F8F8F6;border:1.25px solid #111111;border-left:4px solid #064BFF;border-radius:12px;padding:15px 18px;font-size:14px;line-height:1.65;color:#111111;">
               ${highlightHtml}
             </div>
+          </td>
+        </tr>
 
-            <p style="margin:0 0 22px;font-size:14.5px;line-height:1.65;color:#475569;">
+        <!-- Closing & Action Pills -->
+        <tr>
+          <td style="padding:0 24px 26px;">
+            <p style="margin:0 0 20px;font-size:14.5px;line-height:1.65;color:#3f3f46;">
               ${escapeHtml(closingText)}
             </p>
 
-            <!-- Action Links -->
             <table role="presentation" cellpadding="0" cellspacing="0">
               <tr>
-                <td style="padding-right:8px;">
-                  <a href="${escapeHtml(portfolioHref)}" style="display:inline-block;padding:9px 16px;border-radius:9px;background-color:#0f172a;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;">
-                    Visit Portfolio
+                <td style="padding-right:8px;padding-bottom:6px;">
+                  <a href="${escapeHtml(portfolioHref)}" style="display:inline-block;white-space:nowrap;padding:10px 18px;border-radius:999px;background-color:#064BFF;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:600;border:1.25px solid #064BFF;">
+                    Visit Portfolio →
                   </a>
                 </td>
-                <td style="padding-right:8px;">
-                  <a href="https://github.com/oii-siba" style="display:inline-block;padding:9px 14px;border-radius:9px;border:1px solid #cbd5e1;color:#0f172a;text-decoration:none;font-size:13px;font-weight:600;">
+                <td style="padding-right:8px;padding-bottom:6px;">
+                  <a href="https://github.com/oii-siba" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background-color:#FFFFFF;color:#111111;text-decoration:none;font-size:13px;font-weight:600;border:1.25px solid #111111;">
                     GitHub
                   </a>
                 </td>
-                <td>
-                  <a href="https://x.com/Siba0798" style="display:inline-block;padding:9px 14px;border-radius:9px;border:1px solid #cbd5e1;color:#0f172a;text-decoration:none;font-size:13px;font-weight:600;">
+                <td style="padding-bottom:6px;">
+                  <a href="https://x.com/Siba0798" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background-color:#FFFFFF;color:#111111;text-decoration:none;font-size:13px;font-weight:600;border:1.25px solid #111111;">
                     X / Twitter
                   </a>
                 </td>
@@ -106,8 +137,17 @@ function buildAutoReplyHtml({
 
         <!-- Footer -->
         <tr>
-          <td style="padding:16px 26px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
-            Sent automatically from Sibsankar Maity&apos;s Portfolio · Purba Medinipur, WB, India
+          <td style="padding:14px 24px;border-top:1px solid rgba(17,17,17,0.12);background-color:#F8F8F6;">
+            <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+              <tr>
+                <td style="font-family:'Courier New',monospace;font-size:11px;color:#52525b;">
+                  Purba Medinipur, WB, India
+                </td>
+                <td align="right" style="font-family:'Courier New',monospace;font-size:11px;color:#52525b;">
+                  Available for freelance
+                </td>
+              </tr>
+            </table>
           </td>
         </tr>
       </table>
