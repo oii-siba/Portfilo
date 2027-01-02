@@ -5306,6 +5306,12 @@ h3,
 }
 
 /* Liquid Ink Diffusion Theme Transition */
+.form-error-msg {
+  font-size: 0.84rem;
+  color: #dc2626;
+  margin: 0;
+}
+
 .ink-diffusion-overlay {
   position: fixed;
   inset: 0;

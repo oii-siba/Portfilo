@@ -66,11 +66,15 @@ export default function App() {
 
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formSending, setFormSending] = useState(false);
+  const [formError, setFormError] = useState('');
 
   const [callDuration, setCallDuration] = useState('15 min');
   const [callSlot, setCallSlot] = useState('10:30 AM IST');
   const [callEmail, setCallEmail] = useState('');
   const [callBooked, setCallBooked] = useState(false);
+  const [callSending, setCallSending] = useState(false);
+  const [callError, setCallError] = useState('');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -224,29 +228,77 @@ export default function App() {
   const handleOpenContact = () => {
     playClickTone();
     setFormSubmitted(false);
+    setFormError('');
     setContactModalOpen(true);
   };
 
   const handleOpenBookCall = () => {
     playClickTone();
     setCallBooked(false);
+    setCallError('');
     setBookCallModalOpen(true);
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
+    if (formSending) return;
     if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) return;
     playClickTone();
-    setFormSubmitted(true);
-    setFormState({ name: '', email: '', message: '' });
+    setFormSending(true);
+    setFormError('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'contact',
+          name: formState.name.trim(),
+          email: formState.email.trim(),
+          message: formState.message.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not send message. Please try again.');
+      }
+      setFormSubmitted(true);
+      setFormState({ name: '', email: '', message: '' });
+    } catch (err) {
+      setFormError(err?.message || 'Could not send message. Please try again.');
+    } finally {
+      setFormSending(false);
+    }
   };
 
-  const handleCallSubmit = (e) => {
+  const handleCallSubmit = async (e) => {
     e.preventDefault();
+    if (callSending) return;
     if (!callEmail.trim()) return;
     playClickTone();
-    setCallBooked(true);
-    setCallEmail('');
+    setCallSending(true);
+    setCallError('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'call',
+          email: callEmail.trim(),
+          duration: callDuration,
+          slot: callSlot,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not book call. Please try again.');
+      }
+      setCallBooked(true);
+      setCallEmail('');
+    } catch (err) {
+      setCallError(err?.message || 'Could not book call. Please try again.');
+    } finally {
+      setCallSending(false);
+    }
   };
 
   const openProjectDetail = (project) => {
@@ -485,8 +537,10 @@ export default function App() {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary form-submit-btn">
-              <span>Send Message</span>
+            {formError && <p className="form-error-msg">{formError}</p>}
+
+            <button type="submit" className="btn btn-primary form-submit-btn" disabled={formSending}>
+              <span>{formSending ? 'Sending...' : 'Send Message'}</span>
               <Send size={16} />
             </button>
           </form>
@@ -562,9 +616,11 @@ export default function App() {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary form-submit-btn">
+            {callError && <p className="form-error-msg">{callError}</p>}
+
+            <button type="submit" className="btn btn-primary form-submit-btn" disabled={callSending}>
               <Calendar size={16} />
-              <span>Confirm {callDuration} Call</span>
+              <span>{callSending ? 'Booking...' : `Confirm ${callDuration} Call`}</span>
             </button>
           </form>
         )}
